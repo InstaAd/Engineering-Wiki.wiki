@@ -64,3 +64,12 @@ Invited user | Received an invitation to an organisation   and signs up or logs 
 **Role field at sign-up:** the role names stay **Screen Owner** (resource owner) and **Advertiser** (resource user). The role the user picks decides which onboarding path they see first (see section 6.1).
 
 
+**Decided:**
+•	One Host type. A Host can either run the resource themselves or provide space for our application to run it, and can be in both sub-types. This choice is made after sign-up, in the settings or on the resources page when the Host opens it after login. The choice is required before a Host can create a resource or list their property.
+•	Host and Customer can be combined. A Host can also be a Customer and the other way round. At sign-up the user chooses one pathway. To open the other later, the user clicks the button for that part of the application (as on Airbnb), confirms with "Yes, continue as Customer" or "Yes, continue as Host", and then completes the steps for that pathway.
+•	Organisations: Host / Customer applies to the whole organisation. An organisation always has an organisation admin, who is set when the organisation is created.
+•	Admin transfer: the admin role is transferred by sending a confirmation to both the old and the new admin's email. The confirmation stays valid for 10 minutes, and the new admin must already be a member of the organisation. If the old admin's email is no longer reachable, we, as the application owner, make the transfer through backend calls.
+•	Personal accounts: the user has only one role. A personal account has one user and no team members, so it has the full access that an organisation admin has, but the interface does not label the user as an admin.
+
+<img width="900" height="587" alt="image" src="https://github.com/user-attachments/assets/85880cf5-d5d7-4e22-b505-80c19c3e8a79" />
+
