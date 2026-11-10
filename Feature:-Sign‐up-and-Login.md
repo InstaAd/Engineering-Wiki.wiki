@@ -376,3 +376,150 @@ Network failure during submit | Show a retry option and keep entered data   (exc
 
 </html>
 
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>11. Analytics Events<o:p></o:p></span></h2>
+
+
+Event | When
+-- | --
+signup_started (method) | User begins sign-up with Google or email
+signup_completed (method) | Account created
+email_verified | Email OTP verified
+login_succeeded (method) | Successful login
+login_failed (method, reason) | Failed login
+password_reset_requested / completed | Reset flow steps
+phone_verified | Phone SMS OTP verified
+
+
+
+<!--EndFragment-->
+</body>
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>12. Success Metrics<o:p></o:p></span></h2>
+
+
+Metric | Target
+-- | --
+Sign-up completion rate (started to   account created) | [X]%
+Share of new accounts that become active   (all required verifications done) | [X]%
+Login success rate on first attempt | [X]%
+Password reset requests per 100 active   users | Under [X]
+Share of sign-ups using Google vs email | Tracked, no target
+
+
+
+<!--EndFragment-->
+</body>
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>13. Dependencies and Risks<o:p></o:p></span></h2>
+
+
+Item | Type | Impact | Mitigation
+-- | -- | -- | --
+Google OAuth app configuration and   approval | Dependency | Sign-in cannot launch without it | Set up and verify the app early
+Email delivery service | Dependency | Verification and reset emails may be   delayed or land in spam | Use a reliable provider; configure SPF,   DKIM and DMARC
+Duplicate accounts from mixed methods | Risk | Confusion and support load | Implement the linking rules in section 7
+Account takeover through weak passwords | Risk | Security incident | Password rules, rate limiting, consider   MFA later
+Users blocked if Google is down | Risk | Cannot log in | Email/password remains available
+SMS delivery service | Dependency | Phone OTPs may be delayed or fail in some   countries, so accounts cannot be activated | Use a reliable provider; confirm   supported countries; allow resends within the limits
+
+
+
+<h2><span lang=EN-US>14. Rollout Plan<o:p></o:p></span></h2>
+
+<p class=MsoListParagraphCxSpFirst style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>Release behind a feature flag
+to internal users first, then to all users.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>If this replaces an existing
+login, migrate existing users without forcing a password change; keep existing
+sessions valid where possible.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>Update help articles and
+support scripts (verification, reset, linking).<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpLast style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>Rollback plan: disable the
+feature flag and revert to the previous login.<o:p></o:p></span></p>
+
+<span lang=EN-US style='font-size:11.0pt;line-height:107%;font-family:"Calibri",sans-serif;
+mso-fareast-font-family:Calibri;mso-ansi-language:EN-US;mso-fareast-language:
+EN-GB;mso-bidi-language:AR-SA'>Set up the scheduled clean-up of inactive
+accounts: deletion after 3 months from the last login, with warning emails 10
+days and 5 days before and a final email after deletion.</span><!--EndFragment-->
+</body>
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>15. Open Questions<o:p></o:p></span></h2>
+
+
+# | Question | Owner | Answer
+-- | -- | -- | --
+1 | Do we add Microsoft sign-in, and when?   (Suggested: decide using the email-domain data of current users) | Product |  
+2 | Decided: minimum 8 characters with 1   uppercase letter, 1 number and 1 symbol. Is a common-password check also   required? | Product / Security |  
+3 | Decided: the account is active only after   email OTP and phone SMS OTP are both verified. Inactive users see only the   home page with a message to verify their account. | Product |  
+4 | Confirm account linking rules in section   7 | Product / Tech |  
+5 | Session length and "remember   me" behavior? | Tech |  
+6 | Do we add MFA for admins or all users?   When? | Security |  
+7 | Are there legal or consent requirements   at sign-up (terms, marketing opt-in, region-specific rules)? | Legal |  
+8 | What should happen to existing users when   this launches? | Product / Tech |  
+
+
+
+<!--EndFragment-->
+</body>
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>16. Decision Log<o:p></o:p></span></h2>
+
+
+Date | Decision | Reason | Decided    by
+-- | -- | -- | --
+[Date] | Launch with Google and email/password   only | Current available methods | Product
+[Date] | An account becomes active only after the   phone number is verified, and for email/password sign-ups also the email   (6-digit OTPs) | Google already verifies its emails, so   the email OTP is only needed for email/password sign-ups | Product
+[Date] | Inactive accounts are deleted 3 months   after the last login, with warning emails 10 and 5 days before and a final   email after deletion | Keeps accounts clean while giving users   notice | Product
+[Date] | Two sign-up roles: Host (resource owner)   and Customer (resource user); a user can use both and opens the second   pathway later | A Host can also be a Customer and the   other way round | Product
+[Date] | Host / Customer applies to the whole   organisation; every organisation has an admin; admin transfer needs   confirmation from the old and new admin (valid 10 minutes) | Every organisation always has an admin | Product
+
+
+
+<!--EndFragment-->
+</body>
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>17. Change Log<o:p></o:p></span></h2>
+
+
+Date | Version | Change | Author
+-- | -- | -- | --
+[Date] | 0.1 | Initial draft |  
+[Date] | 0.2 | Added mandatory sign-up fields, OTP   verification and account activation rules, user types and roles, and account   clean-up |  
+
+
+
+<p class=MsoNormal><span lang=EN-US><o:p>&nbsp;</o:p></span></p>
+
+<!--EndFragment-->
+</body>
+
