@@ -245,3 +245,134 @@ Google account email differs from the   email they used before | Treated as a di
 </body>
 
 </html>
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>8. Security and Non-Functional Requirements<o:p></o:p></span></h2>
+
+<p class=MsoListParagraphCxSpFirst style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Passwords:</span></b><span
+lang=EN-US> stored only as salted hashes (e.g. bcrypt or argon2); never logged
+or shown.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Password rules:</span></b><span
+lang=EN-US> minimum 8 characters with at least 1 uppercase letter, 1 number and
+1 symbol (see section 6.1); not required for Google sign-ups, which use the
+OAuth provider token.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Reset links and OTPs:</span></b><span
+lang=EN-US> reset links are single-use, random and expire after [1] hour; email
+and SMS OTPs are 6-digit codes, single-use, expire after 10 minutes, allow 3
+wrong attempts per code, require a 1-minute wait between resends, and are
+limited to 3 resends per day across email and SMS together.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Brute-force protection:</span></b><span
+lang=EN-US> rate limit login attempts and lock or slow down after [X] failed
+attempts.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Transport:</span></b><span
+lang=EN-US> all authentication traffic over HTTPS; secure, HTTP-only session
+cookies.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Google sign-in:</span></b><span
+lang=EN-US> request only basic profile and email permissions; validate tokens
+on the server.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Privacy:</span></b><span
+lang=EN-US> do not reveal whether an email is registered (except where required
+for sign-up, handled carefully).<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Performance:</span></b><span
+lang=EN-US> login responds in under [2] seconds for 95% of requests.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Accessibility:</span></b><span
+lang=EN-US> forms usable with keyboard and screen readers; error messages
+linked to fields.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Compatibility:</span></b><span
+lang=EN-US> latest two versions of Chrome, Safari, Firefox, Edge; responsive on
+mobile.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpLast style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Audit and monitoring:</span></b><span
+lang=EN-US> log sign-ups, logins, failures and password resets (without
+sensitive data) and alert on unusual spikes.<o:p></o:p></span></p>
+
+<h2><span lang=EN-US>9. UI Notes<o:p></o:p></span></h2>
+
+<p class=MsoListParagraphCxSpFirst style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>One page can serve both sign-up
+and login, with a clear toggle.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span lang=EN-US>Continue with Google</span></b><span
+lang=EN-US> button shown prominently, followed by an &quot;or&quot; divider and
+the email/password form.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>Show/hide password toggle and
+live password-rule hints.<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>Links: Forgot password, Terms
+of Service and Privacy Policy (consent text at sign-up).<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpLast style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span
+lang=EN-US><span style='mso-list:Ignore'>•<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span lang=EN-US>Wireframes: [link]<o:p></o:p></span></p>
+
+<h2><span lang=EN-US>10. Edge Cases and Error Handling<o:p></o:p></span></h2>
+
+
+Scenario | Expected    behavior
+-- | --
+Invalid email format | Inline error, no submission
+Email already registered (sign-up) | Message that an account exists, with a   link to log in
+Wrong password | Generic "incorrect email or   password"; count toward rate limit
+Inactive account (email or phone not   verified) tries to log in | Prompt to verify, with a Resend OTP   option (1-minute wait between resends, 3 resends per day)
+Expired, wrong or already-used OTP (email   or SMS) | Explain and offer to send a new one
+Expired or used reset link | Explain and offer to request a new reset
+User cancels or closes the Google popup | Return to the login page without an error   loop
+Google returns an error or is unavailable | Friendly message and the option to use   email/password
+Google account has no verified email | Block sign-up and explain why
+Too many failed attempts | Temporary lockout or delay with a clear   message
+Session expired while using the app | Redirect to login and return the user to   where they were
+Network failure during submit | Show a retry option and keep entered data   (except the password)
+
+
+
+<!--EndFragment-->
+</body>
+
+</html>
+
