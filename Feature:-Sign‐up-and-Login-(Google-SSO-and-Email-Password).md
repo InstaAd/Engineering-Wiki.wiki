@@ -31,3 +31,24 @@ Goals:
 * Offer two familiar methods: Google and email/password.
 * Keep accounts secure (verified emails, strong passwords, safe password recovery).
 * Make sure one person ends up with one account, even if they use both methods.
+
+
+</head>
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>3. Users<o:p></o:p></span></h2>
+
+
+User | Description
+-- | --
+Resource owner | Owns a resource and runs it, or provides   space for our application to run the resources
+Resource user | Wants to use the software and access the   resources
+New user | Has no account and wants to sign up   (either type above)
+
+
+
+<!--EndFragment-->
+</body>
+
