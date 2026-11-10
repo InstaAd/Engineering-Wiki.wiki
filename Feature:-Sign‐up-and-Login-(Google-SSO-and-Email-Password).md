@@ -21,8 +21,7 @@ Last updated | [Date]
 <!--EndFragment-->
 </body>
 
-
-## 1. Summary
+1. Summary
 Users can create an account and log in using either Google sign-in (SSO) or an email and password. After sign-up, the account becomes active once the phone number (and, for email/password sign-ups, the email) is verified with a 6-digit OTP; active users continue to onboarding (FEAT-001). Returning users go straight to the product.
 
 ## 2. Problem and Goals
