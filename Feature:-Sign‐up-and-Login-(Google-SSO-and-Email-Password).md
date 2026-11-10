@@ -27,7 +27,7 @@ Users can create an account and log in using either Google sign-in (SSO) or an e
 2. Problem and Goals
 Problem: Users need a quick, secure way to create an account and return to it, without being forced to manage yet another password if they do not want to.
 Goals:
-•	Let users sign up and log in in under a minute.
-•	Offer two familiar methods: Google and email/password.
-•	Keep accounts secure (verified emails, strong passwords, safe password recovery).
-•	Make sure one person ends up with one account, even if they use both methods.
+* Let users sign up and log in in under a minute.
+* Offer two familiar methods: Google and email/password.
+* Keep accounts secure (verified emails, strong passwords, safe password recovery).
+* Make sure one person ends up with one account, even if they use both methods.
