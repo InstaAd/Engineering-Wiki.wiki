@@ -77,16 +77,17 @@ second pathway and admin transfer · 2 flows
 A user opens the other pathway with one confirmation. An admin transfer needs a confirmation from both the old and the new admin within 10 minutes; if the old admin’s email is not reachable, the application owner makes the transfer through the backend.
 <h2><span lang=EN-US>4. Scope <o:p></o:p></span></h2>
 **In scope:**
-•	Sign-up and login with Google
-•	Sign-up and login with email and password
-•	Email OTP verification (email/password sign-ups only) and phone SMS OTP verification (all sign-ups); both required to activate the account
-•	Forgot and reset password
-•	Logout and session handling
-•	Handling of accounts that use both methods
+* Sign-up and login with Google
+* Sign-up and login with email and password
+* Email OTP verification (email/password sign-ups only) and phone SMS OTP verification (all sign-ups); both required to activate the account
+* Forgot and reset password
+* Logout and session handling
+* Landling of accounts that use both methods
 **Out of scope (this version):**
-•	Multi-factor authentication (MFA)
-•	Passwordless login (magic links)
-•	Phone number sign-in
+* Multi-factor authentication (MFA)
+* Passwordless login (magic links)
+* Phone number sign-in
+
 <h2><span lang=EN-US>5. User Flows <o:p></o:p></span></h2>
  
 <img width="900" height="601" alt="image" src="https://github.com/user-attachments/assets/bc47437b-f689-491e-b574-a541551b797d" />
