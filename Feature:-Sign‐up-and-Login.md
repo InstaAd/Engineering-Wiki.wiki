@@ -470,7 +470,7 @@ days and 5 days before and a final email after deletion.</span><!--EndFragment--
 <h2><span lang=EN-US>15. Open Questions<o:p></o:p></span></h2>
 
 
-# | Question | Owner | Answer
+No | Question | Owner | Answer
 -- | -- | -- | --
 1 | Do we add Microsoft sign-in, and when?   (Suggested: decide using the email-domain data of current users) | Product |  
 2 | Decided: minimum 8 characters with 1   uppercase letter, 1 number and 1 symbol. Is a common-password check also   required? | Product / Security |  
