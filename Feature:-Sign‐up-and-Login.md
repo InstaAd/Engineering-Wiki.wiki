@@ -119,5 +119,45 @@ Logging in does not skip verification: an inactive account sees the home page wi
 2.	The system always shows the same message ("If an account exists, we sent a reset link"), whether or not the email exists.
 3.	The user opens the emailed link, sets a new password, and can log in.
 
-**5.5 Logout**
+### **5.5 Logout**
 The user clicks Log out, the session ends, and they return to the login page.
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>6. Functional Requirements<o:p></o:p></span></h2>
+
+
+ID | Requirement | Priority | Acceptance    criteria
+-- | -- | -- | --
+FR-1 | As a new user, I can sign up with Google | Must | Given I click Continue with Google and   approve access, then an account is created with my Google name and email and   I am asked to complete my remaining details and verify my phone number
+FR-2 | As a new user, I can sign up with email   and password | Must | Given I enter a valid email and a   password that meets the rules, when I submit, then an account is created in   an inactive state and a verification OTP is sent to my email
+FR-3 | As a user, I must verify my phone number   with an SMS OTP (and my email with an OTP if I signed up with email/password)   so that my account becomes active | Must | Given I request an OTP at any time and   enter the correct 6-digit code, then that email or phone number is verified   and shows a verified tick; given every required verification is complete,   then my account becomes active; given any required verification is missing,   then my account stays inactive and I can request a new OTP
+FR-4 | As a returning user, I can log in with   Google | Must | Given an account exists for my Google   email, when I continue with Google, then I am logged in
+FR-5 | As a returning user, I can log in with   email and password | Must | Given correct credentials, then I am   logged in (if my account is not active yet, I am taken to the verification   step); given incorrect credentials, then I see a generic "incorrect   email or password" error
+FR-6 | As a user, I can reset my password if I   forget it | Must | Given I request a reset, then a reset   link is emailed; given I open a valid link and set a new password, then I can   log in with it and the link can no longer be used
+FR-7 | As a user, I can log out | Must | Given I click Log out, then my session   ends and protected pages are no longer accessible
+FR-8 | As a user, my password must meet security   rules | Must | Given I enter a password that is too   weak, then I see which rules are not met and the form does not submit
+FR-9 | As a user, I do not end up with duplicate   accounts for the same email | Must | See section 7 (account linking)
+FR-10 | As a user, I stay logged in for a   sensible time on my device | Should | Given I log in, then my session lasts [X]   days of activity, or until I log out
+FR-11 | As a user, I get clear errors and loading   states | Should | Given a failure (network, provider   error), then I see a friendly message and can retry
+FR-12 | As an invited user, I am added to the   organisation after I sign up or log in | Should | Given I follow an invitation link and   complete sign-up or login with the invited email, then I join the   organisation
+
+
+
+<h3><span lang=EN-US>6.1 Mandatory sign-up fields<o:p></o:p></span></h3>
+
+<p class=MsoNormal><span lang=EN-US>All eight fields below are collected at
+sign-up. The account becomes active only after the phone number is verified
+and, for email/password sign-ups, the email is verified too.<o:p></o:p></span></p>
+
+<!--EndFragment-->
+</body>
+
+</html>
