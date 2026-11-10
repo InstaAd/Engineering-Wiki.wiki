@@ -189,12 +189,12 @@ User role selection | Enum | Host / Customer / Both | Routes the user to the cor
 </html>
 
 **How this applies to each sign-up method**
-•	Email and password: the user completes all eight fields, then verifies the email with a 6-digit OTP and the phone number with a 6-digit SMS OTP.
-•	Google: name and email are prefilled and the OAuth token replaces the password. The email counts as verified because Google has already verified it, so there is no email OTP. The user adds the phone number, address, country, role and consent, then verifies the phone number with a 6-digit SMS OTP.
-•	OTPs at any time: OTPs can be requested and verified at any point after sign-up, not only right after it. Completing them is mandatory.
-•	OTP limits: an OTP is valid for 10 minutes and allows a maximum of 3 wrong attempts per code. A user must wait 1 minute between resends and can request up to 3 resends per day, counted across email and SMS together.
-•	Account status: a new account starts as inactive. It becomes active only when every required verification is done: phone number for all sign-ups, plus email for email/password sign-ups. If either is missing, the account stays inactive.
-•	Inactive users: an inactive user can see only the home page of the application, with a message to verify the account in order to start using it.
-•	Verified tick: once the email or the phone number is verified, a verified tick appears next to it on the user profile.
-•	Changing email or phone: a changed email or phone number must always be verified again. While the new value waits for verification, the account stays inactive and the verified tick disappears until it is verified.
-•	Clean-up: an inactive account can be deleted after 3 months, counted from the last login. The user gets a warning email 10 days before deletion and another 5 days before deletion if no action has been taken, and a final email after the account is deleted.
+* **Email and password**: the user completes all eight fields, then verifies the email with a 6-digit OTP and the phone number with a 6-digit SMS OTP.
+* **Google**: name and email are prefilled and the OAuth token replaces the password. The email counts as verified because Google has already verified it, so there is no email OTP. The user adds the phone number, address, country, role and consent, then verifies the phone number with a 6-digit SMS OTP.
+* **OTPs at any time**: OTPs can be requested and verified at any point after sign-up, not only right after it. Completing them is mandatory.
+* **OTP limits**: an OTP is valid for 10 minutes and allows a maximum of 3 wrong attempts per code. A user must wait 1 minute between resends and can request up to 3 resends per day, counted across email and SMS together.
+* **Account status**: a new account starts as inactive. It becomes active only when every required verification is done: phone number for all sign-ups, plus email for email/password sign-ups. If either is missing, the account stays inactive.
+* **Inactive users:** an inactive user can see only the home page of the application, with a message to verify the account in order to start using it.
+* **Verified tick:** once the email or the phone number is verified, a verified tick appears next to it on the user profile.
+* **Changing email or phone:** a changed email or phone number must always be verified again. While the new value waits for verification, the account stays inactive and the verified tick disappears until it is verified.
+* **Clean-up:** an inactive account can be deleted after 3 months, counted from the last login. The user gets a warning email 10 days before deletion and another 5 days before deletion if no action has been taken, and a final email after the account is deleted.
