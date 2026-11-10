@@ -94,3 +94,30 @@ A user opens the other pathway with one confirmation. An admin transfer needs a 
 sign-up and account activation · 2 methods, 1 decision
 Both sign-up methods end in an inactive account. It becomes active only when the phone number (and, for email/password sign-ups, the email) is verified with a 6-digit OTP, and the OTPs can be entered at any time.
 
+### 5.1 Sign up with Google
+1.	The user opens the sign-up page and clicks **Continue with Google**.
+2.	The user chooses their Google account and grants the basic permissions (name, email, profile picture).
+3.	The system creates the account using the Google email, marked as **verified**.
+4.	The user adds the remaining mandatory details (phone number, address, country, role, consent) and verifies the phone number with a 6-digit SMS OTP, which can be done at any time. Once the phone number is verified, the account becomes active and the user continues to onboarding (FEAT-001).
+### 5.2 Sign up with email and password
+1.	The user opens the sign-up page and enters email and password (and name, if required).
+2.	The system validates the input and creates the account as **inactive**.
+3.	A verification OTP is sent to the email address.
+4.	The user enters the 6-digit OTP, the email becomes **verified**. The user also verifies the phone number with a 6-digit SMS OTP. Both OTPs can be requested and entered at any time; once both are verified, the account becomes active and the user continues to onboarding (FEAT-001).
+### 5.3 Log in
+•	**Google**: the user clicks **Continue with Google** and is logged in if an account exists for that email.
+•	**Email/password**: the user enters email and password and is logged in if they match. If the account is not active yet, they are taken to the verification step to finish verifying their email and phone number.
+•	On success, a first-time user is sent to onboarding if it is not completed; otherwise to the dashboard.
+
+<img width="900" height="672" alt="image" src="https://github.com/user-attachments/assets/72cd8873-cec5-4447-ab22-b34d611c0930" />
+
+login flow · 3 decisions
+Logging in does not skip verification: an inactive account sees the home page with a message to verify, and only active accounts continue to onboarding or the dashboard.
+
+**5.4 Forgot password**
+1.	The user clicks Forgot password and enters their email.
+2.	The system always shows the same message ("If an account exists, we sent a reset link"), whether or not the email exists.
+3.	The user opens the emailed link, sets a new password, and can log in.
+
+**5.5 Logout**
+The user clicks Log out, the session ends, and they return to the login page.
