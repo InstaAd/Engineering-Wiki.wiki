@@ -114,7 +114,7 @@ Both sign-up methods end in an inactive account. It becomes active only when the
 login flow · 3 decisions
 Logging in does not skip verification: an inactive account sees the home page with a message to verify, and only active accounts continue to onboarding or the dashboard.
 
-**5.4 Forgot password**
+### **5.4 Forgot password**
 1.	The user clicks Forgot password and enters their email.
 2.	The system always shows the same message ("If an account exists, we sent a reset link"), whether or not the email exists.
 3.	The user opens the emailed link, sets a new password, and can log in.
@@ -161,3 +161,40 @@ and, for email/password sign-ups, the email is verified too.<o:p></o:p></span></
 </body>
 
 </html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+
+Field | Data    type | Purpose    and validation rules | Why    it is mandatory
+-- | -- | -- | --
+Full legal name | Text (string) | First and last name, matching the user's   government ID | Legal contracts, tax records and fraud   prevention
+Email address | Email (string) | Email/password sign-ups: verified with a   6-digit OTP sent to the email address (Google sign-ups are already verified   by Google) | Account identification, transactional   alerts and password recovery
+Phone number | Numeric, E.164 format | Collected at sign-up and verified with a   6-digit SMS OTP, which can be requested at any time after sign-up (all   sign-up methods) | Real-time booking updates, emergency   contact and multi-factor authentication (MFA)
+Account password | String (encrypted) | Minimum 8 characters, with 1 uppercase   letter, 1 symbol and 1 number (or an OAuth provider token) | Secures the account against unauthorized   access
+Country of residence | Enum / dropdown | ISO country code | Determines local tax rules (VAT/GST),   currency defaults and the legal Terms of Service
+Address | Text (structured) | Street address, city, state or region and   postal code; the country comes from Country of residence [exact format and   validation to be confirmed] | Legal and tax records, billing and   location-based features [reason to be confirmed]
+Terms and privacy consent | Boolean | Explicit checkbox consent, stored with a   timestamp | Establishes the legally binding platform   agreement and data-usage consent
+User role selection | Enum | Host / Customer / Both | Routes the user to the correct initial   onboarding flow (listing creation vs. browsing)
+
+
+
+<!--EndFragment-->
+</body>
+
+</html>
+
+**How this applies to each sign-up method**
+•	Email and password: the user completes all eight fields, then verifies the email with a 6-digit OTP and the phone number with a 6-digit SMS OTP.
+•	Google: name and email are prefilled and the OAuth token replaces the password. The email counts as verified because Google has already verified it, so there is no email OTP. The user adds the phone number, address, country, role and consent, then verifies the phone number with a 6-digit SMS OTP.
+•	OTPs at any time: OTPs can be requested and verified at any point after sign-up, not only right after it. Completing them is mandatory.
+•	OTP limits: an OTP is valid for 10 minutes and allows a maximum of 3 wrong attempts per code. A user must wait 1 minute between resends and can request up to 3 resends per day, counted across email and SMS together.
+•	Account status: a new account starts as inactive. It becomes active only when every required verification is done: phone number for all sign-ups, plus email for email/password sign-ups. If either is missing, the account stays inactive.
+•	Inactive users: an inactive user can see only the home page of the application, with a message to verify the account in order to start using it.
+•	Verified tick: once the email or the phone number is verified, a verified tick appears next to it on the user profile.
+•	Changing email or phone: a changed email or phone number must always be verified again. While the new value waits for verification, the account stays inactive and the verified tick disappears until it is verified.
+•	Clean-up: an inactive account can be deleted after 3 months, counted from the last login. The user gets a warning email 10 days before deletion and another 5 days before deletion if no action has been taken, and a final email after the account is deleted.
