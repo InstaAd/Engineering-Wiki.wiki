@@ -481,8 +481,6 @@ days and 5 days before and a final email after deletion.</span><!--EndFragment--
 7 | Are there legal or consent requirements   at sign-up (terms, marketing opt-in, region-specific rules)? | Legal |  
 8 | What should happen to existing users when   this launches? | Product / Tech |  
 
-
-
 <!--EndFragment-->
 </body>
 
