@@ -84,6 +84,7 @@ A user opens the other pathway with one confirmation. An admin transfer needs a 
 * Forgot and reset password
 * Logout and session handling
 * Landling of accounts that use both methods
+
 **Out of scope (this version):**
 
 * Multi-factor authentication (MFA)
