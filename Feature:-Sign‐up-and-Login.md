@@ -141,7 +141,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 
 ID | Requirement | Priority | Acceptance    criteria
--- | -- | -- | --
+--   | --   | --   | --
 FR-1 | As a new user, I can sign up with Google | Must | Given I click Continue with Google and   approve access, then an account is created with my Google name and email and   I am asked to complete my remaining details and verify my phone number
 FR-2 | As a new user, I can sign up with email   and password | Must | Given I enter a valid email and a   password that meets the rules, when I submit, then an account is created in   an inactive state and a verification OTP is sent to my email
 FR-3 | As a user, I must verify my phone number   with an SMS OTP (and my email with an OTP if I signed up with email/password)   so that my account becomes active | Must | Given I request an OTP at any time and   enter the correct 6-digit code, then that email or phone number is verified   and shows a verified tick; given every required verification is complete,   then my account becomes active; given any required verification is missing,   then my account stays inactive and I can request a new OTP
@@ -204,3 +204,44 @@ User role selection | Enum | Host / Customer / Both | Routes the user to the cor
 * **Verified tick:** once the email or the phone number is verified, a verified tick appears next to it on the user profile.
 * **Changing email or phone:** a changed email or phone number must always be verified again. While the new value waits for verification, the account stays inactive and the verified tick disappears until it is verified.
 * **Clean-up:** an inactive account can be deleted after 3 months, counted from the last login. The user gets a warning email 10 days before deletion and another 5 days before deletion if no action has been taken, and a final email after the account is deleted.
+
+<img width="900" height="639" alt="image" src="https://github.com/user-attachments/assets/7715aa5f-ed5f-4de6-b40d-2a4047b2c27b" />
+
+account status and clean-up · 2 states, 4 steps
+An account turns inactive again when an email or phone number changes, until the new value is verified. Inactive accounts follow the clean-up sequence, counted from the last login.
+
+Points to confirm with the team
+1.	MFA: phone verification is used to activate the account. MFA is out of scope for this version, so decide whether the phone number is later used as a second login factor.
+2.	Phone rules: supported countries, SMS cost, whether one number can be used on more than one account, and whether the user can change the number if verification fails.
+3.	Legal name: it must match a government ID. Decide whether the ID is checked (identity verification) or the name is self-declared at sign-up.
+4.	Role vs. account type: decide the order of the Host / Customer choice and the Personal / Organisation choice in FEAT-001 (see section 3).
+5.	Consent record: store the timestamp and the version of the Terms and Privacy Policy that was accepted.
+6.	Country changes: can the country of residence be changed later, given it sets tax rules and currency?
+7.	Address: confirm the format (street, city, state or region, postal code), whether it is a residential or billing address, whether it is checked for validity, and whether it can be changed later.
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
+xmlns="http://www.w3.org/TR/REC-html40">
+<body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
+<!--StartFragment-->
+
+<h2><span lang=EN-US>7. Account Linking Rules<o:p></o:p></span></h2>
+
+<p class=MsoNormal><span lang=EN-US>The same person may try both methods with
+the same email. Proposed rules (to be confirmed):<o:p></o:p></span></p>
+
+
+Situation | Expected    behavior
+-- | --
+User signed up with email/password, later   clicks Continue with Google using the same email | Log them into the same account and link   Google to it (Google verifies the email)
+User signed up with Google, later tries   email/password sign-up with the same email | Do not create a second account; tell them   an account exists and to log in with Google, or offer to set a password
+User signed up with Google and uses   Forgot password | Send a reset link that lets them add a   password to the same account
+Google account email differs from the   email they used before | Treated as a different account (no   automatic linking)
+
+
+
+<!--EndFragment-->
+</body>
+
+</html>
