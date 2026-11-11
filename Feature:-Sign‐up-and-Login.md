@@ -98,8 +98,7 @@ A user opens the other pathway with one confirmation. An admin transfer needs a 
 **Step 1: Sign up or log in** The user signs up by providing all mandatory details (section 6.1) to create the account, or logs in if they already have an account.
 **Step 2: Choose account type (required, first onboarding step)** The user selects one option: **Personal **or **Organisation**. They cannot continue until they choose.
  
-<img width="1800" height="1250" alt="signup-and-account-activation" src="https://github.com/user-attachments/assets/d94597c2-2b5e-4b49-9638-e9039693af04" />
-
+<img width="900" height="632" alt="image" src="https://github.com/user-attachments/assets/ed3a30bb-8b2c-44c4-a0c4-45f6131b4e05" />
 
 choosing the account type · 1 decision
 The account type is chosen first. It decides what setup the user gets, and both choices then continue to account activation and onboarding.
@@ -123,7 +122,7 @@ account activation and onboarding · 2 decisions
 The mandatory sign-up details (section 6.1) are provided when the account is created and, for organisations, the domain is confirmed. OTP verification can then be requested at any time, and the account stays inactive until it is complete. Onboarding starts only once the account is active, and the email can be changed after activation. The optional organisation steps can also be done later.
 
 
-<img width="900" height="625" alt="image" src="https://github.com/user-attachments/assets/bc47437b-f689-491e-b574-a541551b797d" />
+<img width="900" height="625" alt="signup-and-account-activation" src="https://github.com/user-attachments/assets/d94597c2-2b5e-4b49-9638-e9039693af04" />
 
 sign-up and account activation · 2 methods, 1 decision
 Both sign-up methods create an inactive account once all mandatory details are provided. It becomes active only when the phone number (and, for email/password sign-ups, the email) is verified with a 6-digit OTP, and the OTPs can be requested and entered at any time after the account is created.
