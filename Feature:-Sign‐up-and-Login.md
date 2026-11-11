@@ -224,14 +224,17 @@ Terms and privacy consent | Boolean | Explicit checkbox consent, stored with a  
 </body>
 
 </html>
+
 the above fields are required regardless of the user type, then the user can decide the role by landing on either host / customer page and fill relevant fields there to use the functionalities.
- 
+
 <body lang=EN-GB style='tab-interval:.5in;word-wrap:break-word'>
 <!--StartFragment-->
+
+Field | Data    type | Purpose    and validation rules | Why    it is mandatory
 -- | -- | -- | --
 User role selection | Enum | Host / Customer / Both | Routes the user to the correct initial   onboarding flow (listing creation vs. browsing)
 <!--EndFragment-->
-</body>
+</body> 
 
 **How this applies to each sign-up method**
 * **Email and password**: the user completes all eight fields, then verifies the email with a 6-digit OTP and the phone number with a 6-digit SMS OTP.
