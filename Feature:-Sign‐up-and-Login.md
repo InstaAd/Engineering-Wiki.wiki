@@ -94,7 +94,31 @@ A user opens the other pathway with one confirmation. An admin transfer needs a 
 * Phone number sign-in
 
 <h2><span lang=EN-US>5. User Flows <o:p></o:p></span></h2>
+
+**Step 1: Sign up or log in** The user signs up with an email, or logs in if they already have an account.
+**Step 2: Choose account type (required, first onboarding step)** The user selects one option: **Personal **or **Organisation**. They cannot continue until they choose.
  
+<img width="900" height="632" alt="image" src="https://github.com/user-attachments/assets/ed3a30bb-8b2c-44c4-a0c4-45f6131b4e05" />
+
+choosing the account type · 1 decision
+The account type is chosen first. It decides what setup the user gets, and both choices then continue to account activation and onboarding.
+**Path A: Organisation**
+1.	**Enter organisation details.** The user provides their work email, for example sample-user@sample-domain.com.
+2.	**Domain detected automatically.** The system extracts the domain (sample-domain.com) from the email and shows it to the user.
+3.	**User confirms the domain.** The user confirms it is correct, or edits it if it is not.
+4.	**Add team members (optional).** The user can enter emails and assign a role to each now, or choose Skip for now and do it later from settings.
+5.	**Create workspaces (optional).** The user can create one or more workspaces inside the organisation, and assign organisation members to them. This can also be done later.
+6.	Finish. The user lands in the organisation dashboard.
+**Path B: Personal account**
+1.	**Complete basic profile setup** (for example name and preferences).
+2.	**Finish.** There is no domain step and no team member step.
+
+<img width="900" height="714" alt="image" src="https://github.com/user-attachments/assets/81aff496-e856-4078-8edd-234bb5d21495" />
+
+account activation and onboarding · 2 decisions
+Onboarding starts only once the account is active. The account type chosen first decides which steps follow, and the optional organisation steps can also be done later.
+
+
 <img width="900" height="601" alt="image" src="https://github.com/user-attachments/assets/bc47437b-f689-491e-b574-a541551b797d" />
 
 sign-up and account activation · 2 methods, 1 decision
