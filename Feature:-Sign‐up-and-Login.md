@@ -113,10 +113,11 @@ The account type is chosen first. It decides what setup the user gets, and both 
 1.	**Complete basic profile setup** (for example name and preferences).
 2.	**Finish.** There is no domain step and no team member step.
 
-<img width="900" height="714" alt="image" src="https://github.com/user-attachments/assets/81aff496-e856-4078-8edd-234bb5d21495" />
+<img width="900" height="904" alt="image" src="https://github.com/user-attachments/assets/db31ab4d-e37c-417b-9f9d-bfaa7a89004d" />
+
 
 account activation and onboarding · 2 decisions
-Onboarding starts only once the account is active. The account type chosen first decides which steps follow, and the optional organisation steps can also be done later.
+The mandatory sign-up details (section 6.1) are provided when the account is created and, for organisations, the domain is confirmed. OTP verification can then be requested at any time, and the account stays inactive until it is complete. Onboarding starts only once the account is active, and the email can be changed after activation. The optional organisation steps can also be done later.
 
 
 <img width="900" height="601" alt="image" src="https://github.com/user-attachments/assets/bc47437b-f689-491e-b574-a541551b797d" />
