@@ -254,6 +254,9 @@ Google account email differs from the   email they used before | Treated as a di
 <!--EndFragment-->
 </body>
 
+<img width="900" height="581" alt="image" src="https://github.com/user-attachments/assets/1a58a6fd-80c3-4ed9-b76f-fea2097eb7da" />
+account linking · 4 situations
+
 </html>
 
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
