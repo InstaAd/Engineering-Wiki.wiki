@@ -63,6 +63,8 @@ Invited user | Received an invitation to an organisation   and signs up or logs 
 
 **Role selection:** the role names are **Host** (resource owner) and **Customer** (resource user). The role is the type of user, so it is separate from the account type (Personal or Organisation) in FEAT-001. Role is not a mandatory sign-up field. The user picks a role later by landing on the Host or Customer page and filling in the relevant details there (see section 6.1).
 
+**Role flows:** the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) and the [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow) describe what each user type does after the account is active.
+
 
 **Decided:**
 •	One Host type. A Host can either run the resource themselves or provide space for our application to run it, and can be in both sub-types. This choice is made after sign-up, in the settings or on the resources page when the Host opens it after login. The choice is required before a Host can create a resource or list their property.
@@ -571,6 +573,7 @@ Date | Version | Change | Author
 [Date] | 0.1 | Initial draft |  
 [Date] | 0.2 | Added mandatory sign-up fields, OTP   verification and account activation rules, user types and roles, and account   clean-up |  
 2026-11-11 | 0.3 | Aligned the sign-up order with FEAT-001: all mandatory fields before account creation and OTP, Google prefill, and role (type of user) no longer mandatory at sign-up |
+2026-11-11 | 0.4 | Added child pages for the Host flow and the Customer flow |
 
 
 
