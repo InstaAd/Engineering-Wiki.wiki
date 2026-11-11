@@ -98,7 +98,8 @@ A user opens the other pathway with one confirmation. An admin transfer needs a 
 **Step 1: Sign up or log in** The user signs up with an email, or logs in if they already have an account.
 **Step 2: Choose account type (required, first onboarding step)** The user selects one option: **Personal **or **Organisation**. They cannot continue until they choose.
  
-<img width="900" height="632" alt="image" src="https://github.com/user-attachments/assets/ed3a30bb-8b2c-44c4-a0c4-45f6131b4e05" />
+<img width="1800" height="1250" alt="signup-and-account-activation" src="https://github.com/user-attachments/assets/d94597c2-2b5e-4b49-9638-e9039693af04" />
+
 
 choosing the account type · 1 decision
 The account type is chosen first. It decides what setup the user gets, and both choices then continue to account activation and onboarding.
