@@ -161,6 +161,10 @@ FR-10 | As a user, I stay logged in for a   sensible time on my device | Should 
 FR-11 | As a user, I get clear errors and loading   states | Should | Given a failure (network, provider   error), then I see a friendly message and can retry
 FR-12 | As an invited user, I am added to the   organisation after I sign up or log in | Should | Given I follow an invitation link and   complete sign-up or login with the invited email, then I join the   organisation
 
+<img width="900" height="509" alt="image" src="https://github.com/user-attachments/assets/13153b22-8201-4bcc-a99c-46e4ff0fa28a" />
+
+invited user · 1 decision
+An invited user joins the organisation after completing sign-up or login with the invited email (FR-12).
 
 
 <h3><span lang=EN-US>6.1 Mandatory sign-up fields<o:p></o:p></span></h3>
