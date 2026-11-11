@@ -125,8 +125,14 @@ Logging in does not skip verification: an inactive account sees the home page wi
 2.	The system always shows the same message ("If an account exists, we sent a reset link"), whether or not the email exists.
 3.	The user opens the emailed link, sets a new password, and can log in.
 
+<img width="900" height="629" alt="image" src="https://github.com/user-attachments/assets/04e07eff-1a63-4eb4-9611-51c8ff298d09" />
+
+
 ### **5.5 Logout**
 The user clicks Log out, the session ends, and they return to the login page.
+
+<img width="900" height="421" alt="image" src="https://github.com/user-attachments/assets/6e2f7d79-4b3c-41f7-b929-373f46e78145" />
+
 
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
