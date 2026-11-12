@@ -1,4 +1,4 @@
-[Back to Feature: Sign‐up and Login (FEAT-002)](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature:-Sign%E2%80%90up-and-Login)
+[Back to Feature ‐ Sign‐up and Login (FEAT-002)](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-Sign%E2%80%90up-and-Login)
 
 # Sign‐up and Login: Host flow
 
