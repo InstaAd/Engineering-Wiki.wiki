@@ -22,7 +22,7 @@ Last updated | [Date]
 </body>
 
 
-Users can create an account and log in using either **Google sign-in (SSO) or an email and password**. Once all mandatory details are provided, the account is created and becomes active after the phone number (and, for email/password sign-ups, the email) is verified with a 6-digit OTP; active users continue to onboarding (FEAT-001). Returning users go straight to the product.
+Users can create an account and log in using either **Google sign-in (SSO) or an email and password**. Once all mandatory details are provided, the account is created and becomes active after the phone number (and, for email/password sign-ups, the email) is verified with a 6-digit OTP (online verification). Any account (Personal or Organisation) can also be verified and activated by our backend team, as an additional way to the online OTP verification. Active users continue to onboarding (FEAT-001). Returning users go straight to the product.
 
 
 <h2><span lang=EN-US>2. Problem and Goals<o:p></o:p></span></h2>
@@ -85,6 +85,7 @@ A user opens the other pathway with one confirmation. An admin transfer needs a 
 * Sign-up and login with Google
 * Sign-up and login with email and password
 * Email OTP verification (email/password sign-ups only) and phone SMS OTP verification (all sign-ups); both required to activate the account
+* Backend team verification and activation of accounts (Personal and Organisation), in addition to online OTP verification
 * Forgot and reset password
 * Logout and session handling
 * Handling of accounts that use both methods
@@ -105,15 +106,15 @@ A user opens the other pathway with one confirmation. An admin transfer needs a 
 choosing the account type · 1 decision
 The account type is chosen first. It decides what setup the user gets, and both choices then continue to account activation and onboarding.
 **Path A: Organisation**
-1.	**Enter organisation details.** The work email from the sign-up details is used, for example sample-user@sample-domain.com.
+1.	**Enter organisation details.** The user provides the organisation (company) name, the admin's full name, the legal registered address of the company and the work email from the sign-up details, for example sample-user@sample-domain.com.
 2.	**Domain detected automatically.** The system extracts the domain (sample-domain.com) from the email and shows it to the user.
 3.	**User confirms the domain.** The user confirms it is correct, or edits it if it is not.
-4.	**Activate the account.** The user requests and enters a 6-digit SMS OTP for the phone number (and, for email/password sign-ups, a 6-digit email OTP) at any time after the account is created. Until verification is complete the account stays inactive. After activation the email can be changed, and a changed email must be verified again (see section 6.1).
+4.	**Activate the account.** There are two types of verification, and the account is activated by one way or the other. **Online verification:** the user requests and enters a 6-digit SMS OTP for the phone number (and, for email/password sign-ups, a 6-digit email OTP) at any time after the account is created. **Backend verification:** our backend team verifies the account and activates it, for example when we meet the customer, to speed up the process. It is an additional way to activate the account and does not replace the online OTPs. Until the account is verified and activated it stays inactive. After activation the email can be changed, and a changed email must be verified again (see section 6.1).
 5.	**Add team members (optional).** The user can enter emails and assign a role to each now, or choose Skip for now and do it later from settings.
 6.	**Create workspaces (optional).** The user can create one or more workspaces inside the organisation, and assign organisation members to them. This can also be done later.
 7.	Finish. The user lands in the organisation dashboard.
 **Path B: Personal account**
-1.	**Activate the account.** The user requests and enters a 6-digit SMS OTP for the phone number (and, for email/password sign-ups, a 6-digit email OTP) at any time after the account is created. Until verification is complete the account stays inactive. After activation the email can be changed, and a changed email must be verified again (see section 6.1).
+1.	**Activate the account.** There are two types of verification, and the account is activated by one way or the other. **Online verification:** the user requests and enters a 6-digit SMS OTP for the phone number (and, for email/password sign-ups, a 6-digit email OTP) at any time after the account is created. **Backend verification:** our backend team verifies the account and activates it, for example when we meet the customer, to speed up the process. It is an additional way to activate the account and does not replace the online OTPs. Until the account is verified and activated it stays inactive. After activation the email can be changed, and a changed email must be verified again (see section 6.1).
 2.	**Complete basic profile setup** (for example name and preferences).
 3.	**Finish.** There is no domain step and no team member step.
 
@@ -181,7 +182,7 @@ ID | Requirement | Priority | Acceptance    criteria
 --   | --   | --   | --
 FR-1 | As a new user, I can sign up with Google | Must | Given I click Continue with Google and approve access, then my Google name and email are prefilled and I am asked to complete my remaining mandatory details (phone number, address, consent); given all are provided, then an account is created in an inactive state
 FR-2 | As a new user, I can sign up with email and password | Must | Given I enter all mandatory details (full legal name, email, a password that meets the rules, phone number, address, consent), when I submit, then an account is created in an inactive state and I can request verification OTPs
-FR-3 | As a user, I must verify my phone number with an SMS OTP (and my email with an OTP if I signed up with email/password) so that my account becomes active | Must | Given my account is created with all mandatory fields, when I request an OTP at any time and enter the correct 6-digit code, then that email or phone number is verified and shows a verified tick; given every required verification is complete, then my account becomes active; given any required verification is missing, then my account stays inactive and I can request a new OTP
+FR-3 | As a user, I must verify my phone number with an SMS OTP (and my email with an OTP if I signed up with email/password) so that my account becomes active | Must | Given my account is created with all mandatory fields, when I request an OTP at any time and enter the correct 6-digit code, then that email or phone number is verified and shows a verified tick; given every required verification is complete or the backend team has verified my account, then my account becomes active; given any required verification is missing, then my account stays inactive and I can request a new OTP
 FR-4 | As a returning user, I can log in with   Google | Must | Given an account exists for my Google   email, when I continue with Google, then I am logged in
 FR-5 | As a returning user, I can log in with   email and password | Must | Given correct credentials, then I am   logged in (if my account is not active yet, I am taken to the verification   step); given incorrect credentials, then I see a generic "incorrect   email or password" error
 FR-6 | As a user, I can reset my password if I   forget it | Must | Given I request a reset, then a reset   link is emailed; given I open a valid link and set a new password, then I can   log in with it and the link can no longer be used
@@ -192,6 +193,8 @@ FR-10 | As a user, I stay logged in for a   sensible time on my device | Should 
 FR-11 | As a user, I get clear errors and loading   states | Should | Given a failure (network, provider   error), then I see a friendly message and can retry
 FR-12 | As an invited user, I am added to the   organisation after I sign up or log in | Should | Given I follow an invitation link and   complete sign-up or login with the invited email, then I join the   organisation
 FR-13 | As a new user, I must provide all mandatory sign-up fields before my account is created | Must | Given I submit the sign-up form, when a mandatory field is missing or invalid, then I see an inline error, the account is not created and no OTP can be requested; password and full legal name are required for email/password sign-ups only
+FR-14 | As an organisation user, I must provide the organisation name, the admin's full name and the company's legal registered address | Must | Given I chose Organisation, when the organisation (company) name, the admin's full name or the legal registered address of the company is missing or invalid, then I see an inline error and the account is not created
+FR-15 | As the application owner, our backend team can verify and activate an account (Personal or Organisation) | Should | Given an account is inactive, when the backend team verifies it (for example after meeting the customer), then the account becomes active without the online OTP verification and the user continues to onboarding (FEAT-001)
 
 <img width="900" height="509" alt="image" src="https://github.com/user-attachments/assets/13153b22-8201-4bcc-a99c-46e4ff0fa28a" />
 
@@ -201,7 +204,7 @@ An invited user joins the organisation after completing sign-up or login with th
 
 <h3><span lang=EN-US>6.1 Mandatory sign-up fields<o:p></o:p></span></h3>
 
-<p class=MsoNormal><span lang=EN-US>The fields below are mandatory regardless of account type or role. All of them must be provided when the account is created, and OTP verification can be requested only after that. Verification can then be done at any time, but the account stays inactive until the phone number is verified and, for email/password sign-ups, the email is verified too. For Google sign-ups, the name and email are prefilled from the Google account and the Google token replaces the password; password and full legal name are required for email/password sign-ups only. Role selection is not a mandatory sign-up field.<o:p></o:p></span></p>
+<p class=MsoNormal><span lang=EN-US>The fields below are mandatory regardless of account type or role. All of them must be provided when the account is created, and OTP verification can be requested only after that. Verification can then be done at any time, but the account stays inactive until the phone number is verified and, for email/password sign-ups, the email is verified too. For Google sign-ups, the name and email are prefilled from the Google account and the Google token replaces the password; password and full legal name are required for email/password sign-ups only. Role selection is not a mandatory sign-up field. If the user chooses Organisation, the organisation (company) name is also mandatory, the name field is the full name of the admin, and the address is the legal registered address of the company.<o:p></o:p></span></p>
 
 <!--EndFragment-->
 </body>
@@ -218,12 +221,13 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 Field | Data    type | Purpose    and validation rules | Why    it is mandatory
 -- | -- | -- | --
-Full legal name | Text (string) | First and last name, matching the user's government ID (email/password sign-ups only; prefilled from Google for Google sign-ups) | Legal contracts, tax records and fraud   prevention
+Full legal name | Text (string) | First and last name, matching the user's government ID (email/password sign-ups only; prefilled from Google for Google sign-ups). For Organisation sign-ups this is the full name of the admin. | Legal contracts, tax records and fraud   prevention
+Organisation / company name | Text (string) | Organisation sign-ups only. The name of the organisation or company the domain is created for | Identifies the company the domain is created for
 Email address | Email (string) | Email/password sign-ups: verified with a   6-digit OTP sent to the email address (Google sign-ups are already verified   by Google) | Account identification, transactional   alerts and password recovery
 Phone number | Numeric, E.164 format | Collected when the account is created and verified with a 6-digit SMS OTP, which can be requested at any time after the account is created (all sign-up methods) | Real-time booking updates, emergency   contact and multi-factor authentication (MFA)
 Account password | String (encrypted) | Minimum 8 characters, with 1 uppercase   letter, 1 symbol and 1 number (email/password sign-ups only; Google sign-ups use the OAuth provider token instead) | Secures the account against unauthorized   access
 Country of residence | Enum / dropdown | ISO country code | Determines local tax rules (VAT/GST),   currency defaults and the legal Terms of Service
-Address | Text (structured) | Street name, house number, pincode, city and country; the country is the Country of residence selected from the dropdown [pincode format per country to be confirmed] | Legal and tax records, billing and   location-based features [reason to be confirmed]
+Address | Text (structured) | Street name, house number, pincode, city and country; the country is the Country of residence selected from the dropdown. For Organisation sign-ups this is the legal registered address of the company. [pincode format per country to be confirmed] | Legal and tax records, billing and   location-based features [reason to be confirmed]
 Terms and privacy consent | Boolean | Explicit checkbox consent, stored with a   timestamp | Establishes the legally binding platform   agreement and data-usage consent
 
 <!--EndFragment-->
@@ -245,9 +249,11 @@ User role selection | Enum | Host / Customer / Both (not mandatory at sign-up) |
 **How this applies to each sign-up method**
 * **Email and password**: the user completes all mandatory fields (full legal name, email, password, phone number, address including country, and consent) and the account is created as inactive. The user then verifies the email with a 6-digit OTP and the phone number with a 6-digit SMS OTP.
 * **Google**: name and email are prefilled and the OAuth token replaces the password. The email counts as verified because Google has already verified it, so there is no email OTP. The user adds the phone number, address (including country) and consent, and the account is created as inactive. The user then verifies the phone number with a 6-digit SMS OTP.
+* **Organisation**: in addition to the fields above, the user provides the organisation (company) name. The name is the full name of the admin, and the address is the legal registered address of the company.
 * **OTPs at any time**: OTPs can be requested and verified at any point after the account is created with all mandatory fields, not only right after it. OTPs cannot be requested before that. Completing them is mandatory.
+* **Two types of verification**: *online verification* is done by the user with the phone SMS OTP (all sign-ups) and the email OTP (email/password sign-ups). *Backend verification* is done by our backend team, who verify the account and activate it, for example when we meet the customer, to speed up the process. It is an additional way to activate any account (Personal or Organisation) and does not replace the online OTPs; the account is activated by one way or the other.
 * **OTP limits**: an OTP is valid for 10 minutes and allows a maximum of 3 wrong attempts per code. A user must wait 1 minute between resends and can request up to 3 resends per day, counted across email and SMS together.
-* **Account status**: a new account starts as inactive. It becomes active only when every required verification is done: phone number for all sign-ups, plus email for email/password sign-ups. If either is missing, the account stays inactive.
+* **Account status**: a new account starts as inactive. It becomes active only when every required verification is done: phone number for all sign-ups, plus email for email/password sign-ups. If either is missing, the account stays inactive. Any account can also be verified and activated by our backend team, as an additional way to the online verification.
 * **Inactive users:** an inactive user can see only the home page of the application, with a message to verify the account in order to start using it.
 * **Verified tick:** once the email or the phone number is verified, a verified tick appears next to it on the user profile.
 * **Changing email or phone:** a changed email or phone number must always be verified again. While the new value waits for verification, the account stays inactive and the verified tick disappears until it is verified.
@@ -413,6 +419,8 @@ Scenario | Expected    behavior
 -- | --
 Invalid email format | Inline error, no submission
 Mandatory field missing or invalid (including phone number or address) | Inline error on the field; the account is not created and no OTP can be requested
+Organisation details missing (company name, admin full name or legal registered address) | Inline error on the field; the account is not created
+Backend team verifies an account before the user completes the OTPs | The account becomes active and the online OTPs are no longer required
 Terms and privacy consent not accepted | Sign-up cannot be completed
 Email already registered (sign-up) | Message that an account exists, with a   link to log in
 Wrong password | Generic "incorrect email or   password"; count toward rate limit
@@ -531,12 +539,13 @@ No | Question | Owner | Answer
 -- | -- | -- | --
 1 | Do we add Microsoft sign-in, and when?   (Suggested: decide using the email-domain data of current users) | Product |  
 2 | Decided: minimum 8 characters with 1   uppercase letter, 1 number and 1 symbol. Is a common-password check also   required? | Product / Security |  
-3 | Decided: the account is active only after the phone SMS OTP is verified (all sign-ups) and, for email/password sign-ups, the email OTP is verified too. Inactive users see only the   home page with a message to verify their account. | Product |  
+3 | Decided: the account is active only after the phone SMS OTP is verified (all sign-ups) and, for email/password sign-ups, the email OTP is verified too. Any account can also be verified and activated by our backend team. Inactive users see only the   home page with a message to verify their account. | Product |  
 4 | Confirm account linking rules in section   7 | Product / Tech |  
 5 | Session length and "remember   me" behavior? | Tech |  
 6 | Do we add MFA for admins or all users?   When? | Security |  
 7 | Are there legal or consent requirements   at sign-up (terms, marketing opt-in, region-specific rules)? | Legal |  
 8 | What should happen to existing users when   this launches? | Product / Tech |  
+9 | Decided: backend verification is an additional way to activate an account (Personal or Organisation) and does not replace the online OTP verification; the account is activated by one way or the other. | Product |
 
 <!--EndFragment-->
 </body>
@@ -556,6 +565,8 @@ Date | Decision | Reason | Decided    by
 [Date] | Host / Customer applies to the whole   organisation; every organisation has an admin; admin transfer needs   confirmation from the old and new admin (valid 10 minutes) | Every organisation always has an admin | Product
 2026-11-11 | All mandatory sign-up fields are provided when the account is created; OTP verification can be requested only after that, and at any time afterwards | Keeps OTPs from being sent for incomplete sign-ups; the account stays inactive until verified | Product
 2026-11-11 | Role selection (Host / Customer) is not a mandatory sign-up field and is separate from the account type (Personal / Organisation); password and full legal name are required for email/password sign-ups only | Role is the type of user and is chosen later on the Host or Customer page; Google prefills name and email and replaces the password | Product
+2026-11-12 | Two types of verification: online (phone SMS OTP, and email OTP for email/password sign-ups) and backend verification, where our backend team verifies and activates the account when we meet the customer. Backend verification is an additional way to activate any account (Personal or Organisation); the account is activated by one way or the other | Speeds up the activation process | Product
+2026-11-12 | Organisation sign-ups also require the organisation (company) name, the admin's full name and the legal registered address of the company | Identifies the company the domain is created for | Product
 
 
 
@@ -574,6 +585,7 @@ Date | Version | Change | Author
 [Date] | 0.2 | Added mandatory sign-up fields, OTP   verification and account activation rules, user types and roles, and account   clean-up |  
 2026-11-11 | 0.3 | Aligned the sign-up order with FEAT-001: all mandatory fields before account creation and OTP, Google prefill, and role (type of user) no longer mandatory at sign-up |
 2026-11-11 | 0.4 | Added child pages for the Host flow and the Customer flow |
+2026-11-12 | 0.5 | Added the Organisation sign-up fields and the two types of verification (online and backend) |
 
 
 
