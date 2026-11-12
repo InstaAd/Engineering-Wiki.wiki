@@ -117,7 +117,7 @@ The account type is chosen first. It decides what setup the user gets, and both 
 2.	**Complete basic profile setup** (for example name and preferences).
 3.	**Finish.** There is no domain step and no team member step.
 
-<img width="900" height="904" alt="image" src="https://github.com/user-attachments/assets/db31ab4d-e37c-417b-9f9d-bfaa7a89004d" />
+<img width="1344" height="1350" alt="account-activation-and-onboarding" src="https://github.com/user-attachments/assets/45e6eb4f-d201-4c65-8ced-8994de48d44b" />
 
 
 account activation and onboarding · 2 decisions
