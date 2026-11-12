@@ -65,7 +65,7 @@ Invited user | Received an invitation to an organisation   and signs up or logs 
 
 **Role flows:** there are two main user types, and each has its own page: the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) (Host type 1 and Host type 2) and the [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow). They describe what each user type does after the account is active.
 
-**Home page:** the [Home page](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-Home-Page) describes what each user sees after the account is approved: the Personal home page, and the Organisation home page for an Admin or a Member.
+**Home page:** the [User Home Page](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-User-Home-Page) describes what each user sees after the account is approved: the Personal home page, and the Organisation home page for an Admin or a Member.
 
 
 **Decided:**
@@ -600,6 +600,7 @@ Date | Version | Change | Author
 2026-11-12 | 0.6 | Defined the two main user types (Customer and Host) and the two Host types, and updated the Host flow and Customer flow pages |
 2026-11-12 | 0.7 | Added a link to the Home page |
 2026-11-12 | 0.8 | Added sample UI workflows for sign-up and for verifying and activating the account |
+2026-11-12 | 0.9 | Updated the link to the renamed User Home Page |
 
 
 

@@ -1,6 +1,6 @@
 [Back to Feature - Sign-up and Login (FEAT-002)](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-Sign%E2%80%90up-and-Login)
 
-# Feature: Home page
+# Feature ‐ User Home Page
 
 Field | Details
 -- | --
@@ -200,3 +200,4 @@ Date | Version | Change | Author
 2026-11-12 | 0.4 | Added rejecting a domain sign-up request (the account is deleted) and the rule that at least one admin must remain |
 2026-11-12 | 0.5 | The home page changes immediately when the access type of a user changes; no open questions left |
 2026-11-12 | 0.6 | Added sample UI workflows for the Personal, Admin and Member home pages |
+2026-11-12 | 0.7 | Renamed the page to User Home Page |
