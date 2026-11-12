@@ -65,6 +65,8 @@ Invited user | Received an invitation to an organisation   and signs up or logs 
 
 **Role flows:** there are two main user types, and each has its own page: the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) (Host type 1 and Host type 2) and the [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow). They describe what each user type does after the account is active.
 
+**Home page:** the [Home page](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-Home-Page) describes what each user sees after the account is approved: the Personal home page, and the Organisation home page for an Admin or a Member.
+
 
 **Decided:**
 •	One Host role with two types. **Host type 1** owns the resource, lists it in our application and controls it. **Host type 2** provides rental space to assemble our resource and is paid for the space; this Host has no control over the resource, and we have full control. A Host can be in both types. This choice is made after sign-up, in the settings or on the resources page when the Host opens it after login. The choice is required before a Host can create a resource or list their property.
@@ -588,6 +590,7 @@ Date | Version | Change | Author
 2026-11-11 | 0.4 | Added child pages for the Host flow and the Customer flow |
 2026-11-12 | 0.5 | Added the Organisation sign-up fields and the two types of verification (online and backend) |
 2026-11-12 | 0.6 | Defined the two main user types (Customer and Host) and the two Host types, and updated the Host flow and Customer flow pages |
+2026-11-12 | 0.7 | Added a link to the Home page |
 
 
 
