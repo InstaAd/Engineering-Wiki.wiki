@@ -50,6 +50,10 @@ flowchart TD
 5. **Host type 1: create the resource and list it.** The Host owns the resource, lists it in our application and controls it. [Resource and listing steps to be confirmed]
 6. **Host type 2: list the rental space.** The Host lists the space where our resource will be assembled and is paid for the space. The Host has no control over the resource; we have full control. [Space listing steps to be confirmed]
 
+**Sample UI workflow: Host**
+
+<img width="900" alt="Host flow: sample UI workflow" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-host-flow.png" />
+
 ## 5. Opening the Customer pathway
 
 1. The Host clicks the button for the Customer part of the application.

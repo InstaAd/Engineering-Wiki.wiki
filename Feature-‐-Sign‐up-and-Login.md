@@ -144,6 +144,14 @@ Both sign-up methods create an inactive account once all mandatory details are p
 2.	The system validates the input and creates the account as **inactive**.
 3.	The user can request a 6-digit verification OTP for the email at any time; it is sent to the email address.
 4.	The user enters the 6-digit OTP, the email becomes **verified**. The user also verifies the phone number with a 6-digit SMS OTP. Both OTPs can be requested and entered at any time; once both are verified, the account becomes active and the user continues to onboarding (FEAT-001).
+**Sample UI workflow: sign up**
+
+<img width="900" alt="Sign up: sample UI workflow" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-sign-up.png" />
+
+**Sample UI workflow: verify and activate the account**
+
+<img width="900" alt="Verify and activate the account: sample UI workflow" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-verification.png" />
+
 ### 5.3 Log in
 •	**Google**: the user clicks **Continue with Google** and is logged in if an account exists for that email.
 •	**Email/password**: the user enters email and password and is logged in if they match. If the account is not active yet, they are taken to the verification step to finish verifying their email and phone number.
@@ -591,6 +599,7 @@ Date | Version | Change | Author
 2026-11-12 | 0.5 | Added the Organisation sign-up fields and the two types of verification (online and backend) |
 2026-11-12 | 0.6 | Defined the two main user types (Customer and Host) and the two Host types, and updated the Host flow and Customer flow pages |
 2026-11-12 | 0.7 | Added a link to the Home page |
+2026-11-12 | 0.8 | Added sample UI workflows for sign-up and for verifying and activating the account |
 
 
 

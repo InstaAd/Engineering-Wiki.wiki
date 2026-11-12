@@ -43,6 +43,10 @@ flowchart TD
 5. **Book a resource.** The Customer books a resource. [Booking steps to be confirmed]
 6. **Pay for the usage.** The Customer pays for the usage of the resource. [Payment steps to be confirmed]
 
+**Sample UI workflow: Customer**
+
+<img width="900" alt="Customer flow: sample UI workflow" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-customer-flow.png" />
+
 ## 5. Opening the Host pathway
 
 1. The Customer clicks the button for the Host part of the application.

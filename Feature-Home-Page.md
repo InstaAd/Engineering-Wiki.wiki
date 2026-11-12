@@ -70,6 +70,10 @@ flowchart TD
 * The user can also open the Customer page or the Host page from the side panel.
 * If a role was already selected in a previous login, the user goes to the Customer page or the Host page for that role.
 
+**Sample UI workflow: Personal account**
+
+<img width="900" alt="Personal home page: sample UI workflow" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-home-personal.png" />
+
 ## 5. Home page for an Organisation account
 
 The page varies with the access type of the user. There are two access types: **Admin** and **Member**.
@@ -110,12 +114,20 @@ An organisation can have more than one admin. The admin access of a user can be 
 
 There is no wait message for an admin. The admin sets up the flow: the account type, the teams and the workspaces.
 
+**Sample UI workflow: Admin**
+
+<img width="900" alt="Organisation Admin home page: sample UI workflow" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-home-org-admin.png" />
+
 ### 5.2 Member
 
 * The home page is displayed according to the settings made by the organisation admin.
 * The workspaces the Member is part of are displayed, and the Member has write access in each of them. The minimum access of a Member in a workspace is write access.
 * If the admin has not chosen the account type (workflow) yet, the Member sees the welcome message "Welcome [user name]", followed by the message "Wait for your org admin to perform org settings".
 * If the Member is not part of any workspace yet, the Member sees the message "Wait for your org admin to perform org settings".
+
+**Sample UI workflow: Member**
+
+<img width="900" alt="Organisation Member home page: sample UI workflow" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-home-org-member.png" />
 
 ### 5.3 A user who was not added by the admin
 
@@ -187,3 +199,4 @@ Date | Version | Change | Author
 2026-11-12 | 0.3 | Added the waiting-for-approval state, the admin notification and Requests column, member invites, the minimum Member access and the account type applying to the whole organisation |
 2026-11-12 | 0.4 | Added rejecting a domain sign-up request (the account is deleted) and the rule that at least one admin must remain |
 2026-11-12 | 0.5 | The home page changes immediately when the access type of a user changes; no open questions left |
+2026-11-12 | 0.6 | Added sample UI workflows for the Personal, Admin and Member home pages |
