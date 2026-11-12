@@ -6,19 +6,24 @@ Field | Details
 -- | --
 Parent feature | FEAT-002 Sign-up and Login
 Related feature | FEAT-001 Sign-up and Account Onboarding
-User type | Host (resource owner)
+User type | Host (resource owner): Host type 1 and Host type 2
 Other user type | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
 Status | Draft
-Last updated | 2026-11-11
+Last updated | 2026-11-12
 
 ## 1. Summary
 
-A Host owns a resource and either runs it themselves or provides space for our application to run it. The Host flow starts once the account is active. The role is not chosen at sign-up: the user lands on the Host page after activation and fills in the Host-specific details there.
+There are two main types of users, and each has its own page: the Customer and the Host. This page is for the Host. A Host is either **Host type 1**, who owns a resource, lists it in our application and controls it, or **Host type 2**, who provides rental space to assemble our resource and is paid for the space. A Host can be both types. The Host flow starts once the account is active. The role is not chosen at sign-up: the user lands on the Host page after activation and fills in the Host-specific details there.
 
 ## 2. Who is a Host
 
+Host type | What the Host does | Control over the resource | Gets paid for
+-- | -- | -- | --
+Type 1 | Owns the resource and lists it in our application | The Host controls the resource | [to be confirmed]
+Type 2 | Provides rental space to assemble our resource | None. We have full control of the resource | The rental space
+
 * A Host is a resource owner (see section 3 of the parent page).
-* There is one Host type. A Host can run the resource themselves, provide space for our application to run it, or do both.
+* A Host can be Host type 1, Host type 2, or both.
 * Host / Customer applies to the whole organisation. An organisation always has an organisation admin, who is set when the organisation is created.
 * A Host can also be a Customer, and the other way round (see section 5).
 
@@ -28,20 +33,22 @@ A Host owns a resource and either runs it themselves or provides space for our a
 flowchart TD
     A[Account is active] --> B[User lands on the Host page]
     B --> C[User fills in the Host details]
-    C --> D{Host sub-type chosen?}
-    D -- No --> E[Choose sub-type in settings or on the resources page]
-    D -- Yes --> F[Create a resource or list a property]
-    E --> F
+    C --> D{Which Host type?}
+    D -- Type 1 --> E[Create the resource and list it in the application]
+    D -- Type 2 --> F[List the rental space]
+    D -- Both --> E
+    D -- Both --> F
     B -.-> G[Open the Customer pathway]
 ```
 
 ## 4. Steps
 
-1. **Account is active.** All mandatory sign-up fields were provided when the account was created, and the phone number (and, for email/password sign-ups, the email) is verified. An inactive user sees only the home page with a message to verify the account.
+1. **Account is active.** All mandatory sign-up fields were provided when the account was created, and the account is verified and activated, either online (OTP) or by our backend team. An inactive user sees only the home page with a message to verify the account.
 2. **Land on the Host page.** The user opens the Host part of the application. Role selection is not a mandatory sign-up field.
 3. **Fill in the Host details.** The user fills in the relevant Host fields on that page to use the Host functionality. [Host-specific fields to be confirmed]
-4. **Choose the Host sub-type.** The user chooses whether they run the resource themselves, provide space for our application to run it, or both. This is done in the settings or on the resources page when the Host opens it after login.
-5. **Create a resource or list a property.** The choice in step 4 is required before a Host can do this. [Resource and listing steps to be confirmed]
+4. **Choose the Host type.** The user chooses Host type 1, Host type 2, or both. This is done in the settings or on the resources page when the Host opens it after login. The choice is required before a Host can create a resource or list their property.
+5. **Host type 1: create the resource and list it.** The Host owns the resource, lists it in our application and controls it. [Resource and listing steps to be confirmed]
+6. **Host type 2: list the rental space.** The Host lists the space where our resource will be assembled and is paid for the space. The Host has no control over the resource; we have full control. [Space listing steps to be confirmed]
 
 ## 5. Opening the Customer pathway
 
@@ -55,12 +62,18 @@ Rule | Detail
 -- | --
 Role is the type of user | It is separate from the account type (Personal or Organisation) in FEAT-001
 Not part of sign-up | Role selection is not a mandatory sign-up field
-Sub-type before listing | A Host must choose the sub-type before creating a resource or listing a property
+Host type 1 | Owns the resource, lists it in our application and controls it
+Host type 2 | Provides rental space to assemble our resource, is paid for the space and has no control over the resource; we have full control
+Both types | A Host can be Host type 1, Host type 2, or both
+Type before listing | A Host must choose the Host type before creating a resource or listing a property
 Combined roles | A Host can also be a Customer; the second pathway is opened later with one confirmation
 Organisations | Host / Customer applies to the whole organisation, which always has an admin
 
 ## 7. Open questions
 
 1. Which fields does a Host fill in when first landing on the Host page?
-2. Can the Host sub-type be changed later, and by whom in an organisation?
-3. What does a Host see on the Host page before the sub-type is chosen?
+2. Can the Host type be changed later, and by whom in an organisation?
+3. What does a Host see on the Host page before the Host type is chosen?
+4. How does a Host type 1 get paid, and when?
+5. How and when is a Host type 2 paid for the rental space (amount, frequency)?
+6. Who assembles, installs and maintains our resource in the rental space?

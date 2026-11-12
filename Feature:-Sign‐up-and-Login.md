@@ -49,8 +49,8 @@ Users can create an account and log in using either **Google sign-in (SSO) or an
 
 User | Description
 -- | --
-Resource owner | Owns a resource and runs it, or provides   space for our application to run the resources
-Resource user | Wants to use the software and access the   resources
+Resource owner (Host) | Host type 1: owns the resource, lists it in our application and controls it. Host type 2: provides rental space to assemble our resource and is paid for the space, with no control over the resource (we have full control)
+Resource user (Customer) | Wants to use the software, book the resources and pay for their usage
 New user | Has no account and wants to sign up   (either type above)
 Returning user | Has an account and wants to log in
 User who forgot their password | Has an email/password account and cannot   log in
@@ -63,11 +63,11 @@ Invited user | Received an invitation to an organisation   and signs up or logs 
 
 **Role selection:** the role names are **Host** (resource owner) and **Customer** (resource user). The role is the type of user, so it is separate from the account type (Personal or Organisation) in FEAT-001. Role is not a mandatory sign-up field. The user picks a role later by landing on the Host or Customer page and filling in the relevant details there (see section 6.1).
 
-**Role flows:** the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) and the [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow) describe what each user type does after the account is active.
+**Role flows:** there are two main user types, and each has its own page: the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) (Host type 1 and Host type 2) and the [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow). They describe what each user type does after the account is active.
 
 
 **Decided:**
-•	One Host type. A Host can either run the resource themselves or provide space for our application to run it, and can be in both sub-types. This choice is made after sign-up, in the settings or on the resources page when the Host opens it after login. The choice is required before a Host can create a resource or list their property.
+•	One Host role with two types. **Host type 1** owns the resource, lists it in our application and controls it. **Host type 2** provides rental space to assemble our resource and is paid for the space; this Host has no control over the resource, and we have full control. A Host can be in both types. This choice is made after sign-up, in the settings or on the resources page when the Host opens it after login. The choice is required before a Host can create a resource or list their property.
 •	Host and Customer can be combined. A Host can also be a Customer and the other way round. The user does not choose a role at sign-up; the first pathway is chosen by landing on the Host or Customer page after the account is active. To open the other later, the user clicks the button for that part of the application (as on Airbnb), confirms with "Yes, continue as Customer" or "Yes, continue as Host", and then completes the steps for that pathway.
 •	Organisations: Host / Customer applies to the whole organisation. An organisation always has an organisation admin, who is set when the organisation is created.
 •	Admin transfer: the admin role is transferred by sending a confirmation to both the old and the new admin's email. The confirmation stays valid for 10 minutes, and the new admin must already be a member of the organisation. If the old admin's email is no longer reachable, we, as the application owner, make the transfer through backend calls.
@@ -567,6 +567,7 @@ Date | Decision | Reason | Decided    by
 2026-11-11 | Role selection (Host / Customer) is not a mandatory sign-up field and is separate from the account type (Personal / Organisation); password and full legal name are required for email/password sign-ups only | Role is the type of user and is chosen later on the Host or Customer page; Google prefills name and email and replaces the password | Product
 2026-11-12 | Two types of verification: online (phone SMS OTP, and email OTP for email/password sign-ups) and backend verification, where our backend team verifies and activates the account when we meet the customer. Backend verification is an additional way to activate any account (Personal or Organisation); the account is activated by one way or the other | Speeds up the activation process | Product
 2026-11-12 | Organisation sign-ups also require the organisation (company) name, the admin's full name and the legal registered address of the company | Identifies the company the domain is created for | Product
+2026-11-12 | There are two main user types, each with its own wiki page: Customer (books the resources and pays for their usage) and Host. Host type 1 owns the resource, lists it in our application and controls it; Host type 2 provides rental space to assemble our resource, is paid for the space and has no control over the resource (we have full control) | Defines the two user types and the two Host types | Product
 
 
 
@@ -586,6 +587,7 @@ Date | Version | Change | Author
 2026-11-11 | 0.3 | Aligned the sign-up order with FEAT-001: all mandatory fields before account creation and OTP, Google prefill, and role (type of user) no longer mandatory at sign-up |
 2026-11-11 | 0.4 | Added child pages for the Host flow and the Customer flow |
 2026-11-12 | 0.5 | Added the Organisation sign-up fields and the two types of verification (online and backend) |
+2026-11-12 | 0.6 | Defined the two main user types (Customer and Host) and the two Host types, and updated the Host flow and Customer flow pages |
 
 
 
