@@ -659,4 +659,5 @@ Jira | Feature | Wiki page
 [IA-108](https://insta-ad.atlassian.net/browse/IA-108) | Organisations, Teams and Workspaces | [Feature - User Home Page](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-User-Home-Page) (sections 5 and 6)
 [IA-140](https://insta-ad.atlassian.net/browse/IA-140) | Customer Pathway and Onboarding | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
 [IA-177](https://insta-ad.atlassian.net/browse/IA-177) | Host Pathway and Host Types | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
+[IA-449](https://insta-ad.atlassian.net/browse/IA-449) | Host Onboarding and Verification (mandatory Host details, verification, activation) | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) (sections 4 to 11)
 
