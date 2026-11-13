@@ -75,15 +75,19 @@ flowchart TD
     S3 --> S4["4 Public profile<br/>display name, logo, bio, contact, response window"]
     S4 --> R[Review and submit]
     R --> V{Verification}
+    BK["Backend team (internal)<br/>verifies items on the Host's behalf,<br/>for example when onboarding in person"] -. marks items Verified .-> V
     V -- Approved --> ACT[["Host ACTIVE<br/>resources go live, payouts enabled"]]
     V -- More information --> D
     V -- Rejected --> REJ[["Host NOT ACTIVE<br/>resources stay inactive"]]
     REJ -. edit and resubmit .-> D
+    style BK fill:#fff4dc,stroke:#e0a020
 ```
+
+The Host sees only the normal flow. The dotted path is an internal capability of our backend team (section 8): it speeds up onboarding when we meet the client in person, and the Host does not see or choose it.
 
 ## 4. Mandatory Host details
 
-These details are **mandatory** to activate the Host role. The Host can save each section as a draft, but cannot submit for verification until every mandatory item applies and is complete.
+These details are **mandatory** to activate the Host role. The Host can save each section as a draft, but cannot submit for verification until every mandatory item applies and is complete. For an item that our backend team has already verified on the Host's behalf (section 8), the Host does not need to upload proof.
 
 ### A. Personal and identity verification (KYC)
 
@@ -185,7 +189,7 @@ flowchart TD
     3. **Payout and tax** (C): payout method and tax documents.
     4. **Public profile** (D): public name, logo, bio and contact preferences.
     5. **Review and submit**: the Host checks the details and submits for verification.
-5. **Verification.** Automated checks run, then our backend team reviews (section 8). The Host sees the status and gets an email and an in-app message at every change.
+5. **Verification.** Automated checks run, then our backend team reviews (section 8). Our backend team can also verify items on the Host's behalf, for example when we meet the client in person; the Host sees these as Verified and does not need to upload proof for them. The Host sees the status and gets an email and an in-app message at every change.
 6. **Host is active.** The Host's resources go live and payouts are enabled.
 7. **Host type 1: create the resource and list it.** The Host owns the resource, lists it in our application and controls and maintains it. Drafts can be created before activation but stay inactive. [Resource and listing steps to be confirmed]
 8. **Host type 2: list the rental space.** The Host lists the space where our resource will be assembled and is paid for the space. The Host has no control over the resource; we have full control. [Space listing steps to be confirmed]
@@ -278,13 +282,16 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    Q[Submitted Hosts queue] --> O[Reviewer opens a Host]
-    O --> CK["Checklist, every item must pass<br/>1 ID matches name and date of birth<br/>2 Proof of address is under 90 days old<br/>3 Tax ID and tax form are valid<br/>4 Beneficial owners above 25% are complete<br/>5 Ownership or authorisation proof is valid<br/>6 Payout account name matches the Host"]
+    Q[Host verification queue] --> CH{How was the proof provided?}
+    CH -- "Host uploaded documents" --> O[Reviewer opens the submitted documents]
+    CH -- "Backend team met the Host in person" --> P["Reviewer checks the original documents with the Host<br/>and records who, when and where"]
+    O --> CK["Checklist, every item must be verified<br/>1 ID matches name and date of birth<br/>2 Proof of address is under 90 days old<br/>3 Tax ID and tax form are valid<br/>4 Beneficial owners above 25% are complete<br/>5 Ownership or authorisation proof is valid<br/>6 Payout account name matches the Host"]
+    P --> CK
     CK --> D{Decision}
-    D -- All pass --> AP[Approve: Host ACTIVE]
+    D -- All verified --> AP[Approve: Host ACTIVE]
     D -- Something missing --> RQ[Request information with a note]
     D -- Cannot verify --> RJ[Reject with a reason]
-    AP --> AU[(Audit log: who, when, why)]
+    AP --> AU[(Audit log: who, when, why, verified via)]
     RQ --> AU
     RJ --> AU
     AP --> NF[Notify Host]
@@ -293,6 +300,66 @@ flowchart TD
 ```
 
 <img width="900" alt="Backend team Host verification console" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-host-admin-review.png" />
+
+### Verifying a Host on their behalf (internal backend tool)
+
+To speed up onboarding of clients we meet in person, our backend team (the application owner) can verify a Host through backend calls instead of the Host submitting proof. This is the same idea as backend verification of accounts in Sign-up and Login.
+
+* **It is internal.** The Host is not asked to choose a verification channel and sees no difference. Items verified by our team show as **Verified**, exactly like items verified online.
+* **The same information is still needed.** It replaces the Host's proof upload, not the mandatory details. The team enters or confirms the details in the tool, or the Host fills in what is still open in the normal flow.
+* **Items can be mixed.** For example, the team verifies identity and ownership in person and the Host submits the tax form online.
+* **Every verification records who, when, where and a note**, and can be revoked with a reason. All changes are audited and limited to authorised backend roles.
+* The team approves the Host once every mandatory item is verified. The Host becomes active and the resources go live, as in the normal flow.
+
+```mermaid
+flowchart TB
+    subgraph ITEMS["Mandatory items (the same for every Host)"]
+        direction LR
+        I1[1 Identity KYC]
+        I2[2 Business and ownership]
+        I3[3 Payout and tax]
+        I4[4 Public profile]
+    end
+    ITEMS --> W{"Who verifies the item?"}
+    W --> ON["Normal flow, what the Host sees<br/>Host uploads proof<br/>Automated checks + document review"]
+    W --> OFF["Internal backend tool, Host sees no difference<br/>Backend team meets the client in person,<br/>checks the originals and marks the item verified<br/>No proof upload needed"]
+    ON --> R["Item status: Verified"]
+    OFF --> R
+    R --> ALL{"All items verified<br/>and approved?"}
+    ALL -- Yes --> ACT[["Host ACTIVE"]]
+    ALL -- No --> NA[["Host stays NOT ACTIVE<br/>resources inactive"]]
+    style ON fill:#e6efff,stroke:#2a6fd6
+    style OFF fill:#fff4dc,stroke:#e0a020
+    style ACT fill:#d4f4dd,stroke:#2e9e5b
+```
+
+```mermaid
+sequenceDiagram
+    actor H as Host (client)
+    actor O as Application owner (backend team)
+    participant BC as Backend tool / API
+    participant BE as Host service
+    participant AU as Audit log
+    participant N as Notifications
+    O->>H: Meet in person during onboarding
+    H->>O: Show original documents (ID, proof of address, tax and ownership proof)
+    O->>BC: Open the Host and enter or confirm the mandatory details
+    O->>BC: Mark each checked item as verified (date, place, note)
+    BC->>BE: Backend call: record verification per item
+    BE->>AU: Who, when, where, verified via backend
+    BE->>BE: All mandatory items verified?
+    alt Yes
+        O->>BC: Approve
+        BC->>BE: Host ACTIVE
+        BE->>N: Host: you are active, resources go live
+    else Items missing
+        BE-->>BC: Items still open
+        Note over H,BE: The Host still sees the normal checklist and finishes open items there
+    end
+    Note over H,BE: The Host sees only "Verified". There is no separate in-person status or choice
+```
+
+<img width="900" alt="Backend verification tool and what the Host sees" src="https://github.com/InstaAd/Engineering-Wiki/wiki/images/ui-host-backend-verification.png" />
 
 ## 9. Tax and payout rules
 
@@ -391,6 +458,10 @@ erDiagram
     VERIFICATION_CHECK {
         string check_type
         string result
+        string verified_via "HOST_UPLOAD, BACKEND"
+        string verified_by
+        datetime verified_at
+        string place_and_note
     }
     RESOURCE {
         string kind "RESOURCE, RENTAL_SPACE"
@@ -440,6 +511,7 @@ Host type 2 | Provides rental space to assemble our resource, is paid for the sp
 Both types | A Host can be Host type 1, Host type 2, or both
 Same information | Both Host types give the same details and pass the same verification
 Resources inactive | A Host's resources stay inactive until the Host is verified and active
+Backend verification | Our backend team can verify a Host on the Host's behalf (for example in person) through backend calls. It is internal: the Host sees no difference and no choice, only Verified
 Type before listing | A Host must choose the Host type before creating a resource or listing a property
 Proof of address | Dated less than 90 days ago
 Beneficial owners | Every individual owning more than 25% is listed (AML)
@@ -461,11 +533,14 @@ Organisations | Host / Customer applies to the whole organisation, which always 
 10. What is the expected review time shown to the Host?
 11. What happens to existing bookings if a Host is suspended?
 12. Which triggers and deadlines apply to re-verification (section 11)?
+13. What evidence do we keep from an in-person check (notes only, scans or photos), and for how long?
+14. Do some items always need a second reviewer (four-eyes) when verified through the backend tool?
 
 ## 15. Change log
 
 Version | Date | Change
 -- | -- | --
+0.3 | 2026-11-13 | Added backend verification on the Host's behalf (for example in person). It is internal: the Host sees only Verified and has no choice. Updated flow, review, data model, sample UI and Jira stories and tasks
 0.2 | 2026-11-13 | Added the mandatory Host details, activation and status, resources inactive until active, verification and review, tax and payout rules, data model, sample UI and diagrams. Jira stories and tasks added
 0.1 | 2026-11-13 | First draft of the Host flow
 
@@ -492,5 +567,7 @@ Key | Type | Title | Covers
 [IA-501](https://insta-ad.atlassian.net/browse/IA-501) | Task | Host verification notifications | Sections 8 and 11
 [IA-504](https://insta-ad.atlassian.net/browse/IA-504) | Task | Define maintenance responsibilities, SLAs and payment terms per Host type | Section 2, questions 1 and 3 to 5
 [IA-507](https://insta-ad.atlassian.net/browse/IA-507) | Task | Audit log and role-based access for Host verification data | Section 8
+[IA-510](https://insta-ad.atlassian.net/browse/IA-510) | Story | Verify a Host on their behalf in person (internal backend tool) | Section 8, backend verification
+[IA-514](https://insta-ad.atlassian.net/browse/IA-514) | Task | Define the in-person verification procedure and evidence | Section 8, questions 13 and 14
 
 Earlier items on the Host page: [IA-177](https://insta-ad.atlassian.net/browse/IA-177) Host Pathway and Host Types with stories [IA-178](https://insta-ad.atlassian.net/browse/IA-178) Choose the Host type and [IA-182](https://insta-ad.atlassian.net/browse/IA-182) Land on the Host page and fill in host details, and task [IA-186](https://insta-ad.atlassian.net/browse/IA-186) Define the Host-specific fields (answered by section 4).
