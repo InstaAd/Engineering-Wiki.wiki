@@ -4,13 +4,15 @@
 
 Field | Details
 -- | --
-Feature ID | [to be assigned]
+Feature ID | [IA-85](https://insta-ad.atlassian.net/browse/IA-85) (Jira feature)
+Jira workstream | [IA-1](https://insta-ad.atlassian.net/browse/IA-1) Accounts, Identity and Onboarding
+Jira stories and tasks | See section 10
 Owner (Product) | [Name]
 Tech lead | [Name]
 Status | Draft
-Related features | FEAT-002 Sign-up and Login, FEAT-001 Sign-up and Account Onboarding
+Related features | FEAT-002 Sign-up and Login ([IA-4](https://insta-ad.atlassian.net/browse/IA-4)), FEAT-001 Sign-up and Account Onboarding, [IA-108](https://insta-ad.atlassian.net/browse/IA-108) Organisations, Teams and Workspaces
 Related pages | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow), [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
-Last updated | 2026-11-12
+Last updated | 2026-11-13
 
 ## 1. Summary
 
@@ -201,3 +203,32 @@ Date | Version | Change | Author
 2026-11-12 | 0.5 | The home page changes immediately when the access type of a user changes; no open questions left |
 2026-11-12 | 0.6 | Added sample UI workflows for the Personal, Admin and Member home pages |
 2026-11-12 | 0.7 | Renamed the page to User Home Page |
+2026-11-13 | 0.8 | Set the Feature ID to the Jira feature IA-85 and added section 10 with the related Jira stories and tasks |
+
+## 10. Jira Stories and Tasks
+
+Jira feature: [IA-85](https://insta-ad.atlassian.net/browse/IA-85) User Home Page, in workstream [IA-1](https://insta-ad.atlassian.net/browse/IA-1) Accounts, Identity and Onboarding. Stories and tasks sit under the workstream and are linked to the feature with a "relates to" link and the label `feat-user-home-page`.
+
+### 10.1 User Home Page ([IA-85](https://insta-ad.atlassian.net/browse/IA-85))
+
+Jira | Type | Title | Wiki section | Sub-tasks
+-- | -- | -- | -- | --
+[IA-86](https://insta-ad.atlassian.net/browse/IA-86) | Story | Personal home page and role choice | 4 | IA-87 to IA-89
+[IA-90](https://insta-ad.atlassian.net/browse/IA-90) | Story | Organisation Admin home page | 5.1 | IA-91 to IA-93
+[IA-94](https://insta-ad.atlassian.net/browse/IA-94) | Story | Organisation Member home page and waiting messages | 5.2, 7 | IA-95 to IA-97
+[IA-98](https://insta-ad.atlassian.net/browse/IA-98) | Story | Home page updates when the access type changes | 6 (Access type change) | IA-99 to IA-101
+[IA-102](https://insta-ad.atlassian.net/browse/IA-102) | Task | Home page routing by account type and access type | 3 | IA-103 to IA-104
+[IA-105](https://insta-ad.atlassian.net/browse/IA-105) | Task | Home page messages and copy | 7 (Messages) | IA-106 to IA-107
+
+### 10.2 Organisations, Teams and Workspaces ([IA-108](https://insta-ad.atlassian.net/browse/IA-108), label `feat-organisations`)
+
+Jira | Type | Title | Wiki section | Sub-tasks
+-- | -- | -- | -- | --
+[IA-109](https://insta-ad.atlassian.net/browse/IA-109) | Story | Teams and access rights | 5.1, 6 | IA-110 to IA-112
+[IA-113](https://insta-ad.atlassian.net/browse/IA-113) | Story | Workspaces | 5.1, 6 | IA-114 to IA-116
+[IA-117](https://insta-ad.atlassian.net/browse/IA-117) | Story | Several admins and the last-admin rule | 5.1, 6, 7 | IA-118 to IA-120
+[IA-121](https://insta-ad.atlassian.net/browse/IA-121) | Story | Admin transfer | FEAT-002 section 3 | IA-122 to IA-124
+[IA-125](https://insta-ad.atlassian.net/browse/IA-125) | Story | Requests from users on the organisation domain | 5.3 | IA-126 to IA-128
+[IA-129](https://insta-ad.atlassian.net/browse/IA-129) | Story | Invite members | 5.1, 7 | IA-130 to IA-132
+[IA-133](https://insta-ad.atlassian.net/browse/IA-133) | Task | Data model and RBAC for organisations, teams and workspaces | 5, 6 | IA-134 to IA-135
+[IA-136](https://insta-ad.atlassian.net/browse/IA-136) | Task | Admin notification emails | 5.1, 5.3 | IA-137 to IA-138

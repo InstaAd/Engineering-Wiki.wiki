@@ -4,12 +4,13 @@
 
 Field | Details
 -- | --
-Parent feature | FEAT-002 Sign-up and Login
+Parent feature | FEAT-002 Sign-up and Login ([IA-4](https://insta-ad.atlassian.net/browse/IA-4))
+Jira feature | [IA-140](https://insta-ad.atlassian.net/browse/IA-140) Customer Pathway and Onboarding, in workstream [IA-139](https://insta-ad.atlassian.net/browse/IA-139) Customer Experience. Stories: [IA-141](https://insta-ad.atlassian.net/browse/IA-141) Land on the Customer page and fill in customer details, [IA-145](https://insta-ad.atlassian.net/browse/IA-145) Open the Host pathway from the Customer page. Task: [IA-149](https://insta-ad.atlassian.net/browse/IA-149) Define the customer-specific fields
 Related feature | FEAT-001 Sign-up and Account Onboarding
 User type | Customer (resource user)
 Other user type | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
 Status | Draft
-Last updated | 2026-11-12
+Last updated | 2026-11-13
 
 ## 1. Summary
 

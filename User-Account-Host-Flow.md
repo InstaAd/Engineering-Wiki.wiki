@@ -4,12 +4,13 @@
 
 Field | Details
 -- | --
-Parent feature | FEAT-002 Sign-up and Login
+Parent feature | FEAT-002 Sign-up and Login ([IA-4](https://insta-ad.atlassian.net/browse/IA-4))
+Jira feature | [IA-177](https://insta-ad.atlassian.net/browse/IA-177) Host Pathway and Host Types, in workstream [IA-176](https://insta-ad.atlassian.net/browse/IA-176) Host Experience. Stories: [IA-178](https://insta-ad.atlassian.net/browse/IA-178) Choose the Host type, [IA-182](https://insta-ad.atlassian.net/browse/IA-182) Land on the Host page and fill in host details. Task: [IA-186](https://insta-ad.atlassian.net/browse/IA-186) Define the Host-specific fields
 Related feature | FEAT-001 Sign-up and Account Onboarding
 User type | Host (resource owner): Host type 1 and Host type 2
 Other user type | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
 Status | Draft
-Last updated | 2026-11-12
+Last updated | 2026-11-13
 
 ## 1. Summary
 

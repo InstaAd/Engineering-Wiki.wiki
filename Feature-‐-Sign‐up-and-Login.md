@@ -6,13 +6,16 @@
 
 Field | Details
 -- | --
-Feature ID | FEAT-002
+Feature ID | [IA-4](https://insta-ad.atlassian.net/browse/IA-4) (Jira feature). Wiki reference: FEAT-002
+Jira workstream | [IA-1](https://insta-ad.atlassian.net/browse/IA-1) Accounts, Identity and Onboarding
+Jira stories and tasks | See section 18
 Owner (Product) | [Name]
 Tech lead | [Name]
 Designer | [Name]
 Status | Draft
 Related feature | FEAT-001 Sign-up and Account Onboarding   (starts after a successful sign-up or first login)
-Last updated | [Date]
+Related Jira features | [IA-85](https://insta-ad.atlassian.net/browse/IA-85) User Home Page, [IA-108](https://insta-ad.atlassian.net/browse/IA-108) Organisations, Teams and Workspaces
+Last updated | 2026-11-13
 
 
 
@@ -601,6 +604,7 @@ Date | Version | Change | Author
 2026-11-12 | 0.7 | Added a link to the Home page |
 2026-11-12 | 0.8 | Added sample UI workflows for sign-up and for verifying and activating the account |
 2026-11-12 | 0.9 | Updated the link to the renamed User Home Page |
+2026-11-13 | 1.0 | Set the Feature ID to the Jira feature IA-4 and added section 18 with the related Jira stories and tasks |
 
 
 
@@ -608,4 +612,51 @@ Date | Version | Change | Author
 
 <!--EndFragment-->
 </body>
+
+## 18. Jira Stories and Tasks
+
+Jira feature: [IA-4](https://insta-ad.atlassian.net/browse/IA-4) Sign-up and Login, in workstream [IA-1](https://insta-ad.atlassian.net/browse/IA-1) Accounts, Identity and Onboarding.
+
+In Jira, stories and tasks sit under the workstream and are linked to this feature with a "relates to" link and the label `feat-sign-up-login`. Each story has sub-tasks (Backend / API, Frontend / UI, Tests and acceptance).
+
+### 18.1 Stories
+
+Jira | Story | Requirements | Sub-tasks
+-- | -- | -- | --
+[IA-5](https://insta-ad.atlassian.net/browse/IA-5) | Sign-up with Google | FR-1, section 5.1 | IA-21 to IA-23
+[IA-6](https://insta-ad.atlassian.net/browse/IA-6) | Sign-up with email and password | FR-2, FR-8, section 5.2 | IA-24 to IA-26
+[IA-7](https://insta-ad.atlassian.net/browse/IA-7) | Mandatory sign-up fields, validation and consent (Personal and Organisation) | FR-13, FR-14, section 6.1 | IA-27 to IA-29
+[IA-8](https://insta-ad.atlassian.net/browse/IA-8) | Email and SMS OTP verification | FR-3 | IA-30 to IA-32
+[IA-9](https://insta-ad.atlassian.net/browse/IA-9) | Account status, activation rules and inactive-user restrictions | FR-3, section 6.1 | IA-33 to IA-35
+[IA-10](https://insta-ad.atlassian.net/browse/IA-10) | Backend team verification and activation of accounts | FR-15 | IA-36 to IA-38
+[IA-11](https://insta-ad.atlassian.net/browse/IA-11) | Login with email and password (including brute-force protection) | FR-5, section 5.3 | IA-39 to IA-41
+[IA-12](https://insta-ad.atlassian.net/browse/IA-12) | Login with Google | FR-4, section 5.3 | IA-42 to IA-44
+[IA-13](https://insta-ad.atlassian.net/browse/IA-13) | Forgot and reset password | FR-6, section 5.4 | IA-45 to IA-47
+[IA-14](https://insta-ad.atlassian.net/browse/IA-14) | Logout and session handling | FR-7, FR-10, section 5.5 | IA-48 to IA-50
+[IA-15](https://insta-ad.atlassian.net/browse/IA-15) | Account linking and duplicate-account prevention | FR-9, section 7 | IA-51 to IA-53
+[IA-16](https://insta-ad.atlassian.net/browse/IA-16) | Account type selection and onboarding handoff (Personal / Organisation) | Section 5 (Path A and Path B), FEAT-001 | IA-54 to IA-56
+[IA-17](https://insta-ad.atlassian.net/browse/IA-17) | Invited user joins an organisation after sign-up or login | FR-12 | IA-57 to IA-59
+[IA-18](https://insta-ad.atlassian.net/browse/IA-18) | Scheduled clean-up of inactive accounts | Section 6.1 (Clean-up), section 14 | IA-60 to IA-61
+[IA-19](https://insta-ad.atlassian.net/browse/IA-19) | Security, audit logging and analytics events for sign-up and login | Sections 8, 11, 12 | IA-62 to IA-63
+[IA-20](https://insta-ad.atlassian.net/browse/IA-20) | Sign-up and login UI, error handling and accessibility | FR-11, sections 9, 10 | IA-64 to IA-66
+
+### 18.2 Tasks
+
+Jira | Task | Why | Sub-tasks
+-- | -- | -- | --
+[IA-67](https://insta-ad.atlassian.net/browse/IA-67) | Set up the Google OAuth app and consent screen | Dependency: Google OAuth app configuration (section 13) | IA-68 to IA-69
+[IA-70](https://insta-ad.atlassian.net/browse/IA-70) | Set up email delivery (SPF, DKIM, DMARC) | Dependency: email delivery service (section 13) | IA-71 to IA-72
+[IA-73](https://insta-ad.atlassian.net/browse/IA-73) | Integrate the SMS provider and confirm supported countries | Dependency: SMS delivery service (section 13), open question on phone rules | IA-74 to IA-75
+[IA-76](https://insta-ad.atlassian.net/browse/IA-76) | Design the auth data model and database schema | Accounts, identities, OTPs, sessions and consent records | IA-77 to IA-78
+[IA-79](https://insta-ad.atlassian.net/browse/IA-79) | Implement rate limiting and lockout infrastructure | Brute-force protection (section 8) | IA-80 to IA-81
+[IA-82](https://insta-ad.atlassian.net/browse/IA-82) | Plan rollout: feature flag, existing-user migration and support scripts | Rollout plan (section 14) | IA-83 to IA-84
+
+### 18.3 Related Jira features
+
+Jira | Feature | Wiki page
+-- | -- | --
+[IA-85](https://insta-ad.atlassian.net/browse/IA-85) | User Home Page | [Feature - User Home Page](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-User-Home-Page)
+[IA-108](https://insta-ad.atlassian.net/browse/IA-108) | Organisations, Teams and Workspaces | [Feature - User Home Page](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-User-Home-Page) (sections 5 and 6)
+[IA-140](https://insta-ad.atlassian.net/browse/IA-140) | Customer Pathway and Onboarding | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
+[IA-177](https://insta-ad.atlassian.net/browse/IA-177) | Host Pathway and Host Types | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
 
