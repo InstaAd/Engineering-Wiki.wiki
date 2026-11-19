@@ -9,6 +9,7 @@
 
 ## Application features
 
+- [First Organization Customer Pilot Readiness](https://github.com/InstaAd/Engineering-Wiki/wiki/First-Organization-Customer-Pilot-Readiness)
 - [First Host Client Readiness](https://github.com/InstaAd/Engineering-Wiki/wiki/First-Host-Client-Readiness)
 - [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media)
 - [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management)
