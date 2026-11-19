@@ -9,6 +9,7 @@
 
 ## Application features
 
+- [First Host Client Readiness](https://github.com/InstaAd/Engineering-Wiki/wiki/First-Host-Client-Readiness)
 - [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media)
 - [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management)
 - [Host Rental Location Listings](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Rental-Location-Listings)
