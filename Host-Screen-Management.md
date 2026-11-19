@@ -3,14 +3,19 @@
 | Field | Details |
 |---|---|
 | User role | Host / screen owner — Host type 1 mapping |
-| Parent wiki feature | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) |
-| Related Jira | Screen registration, groups, and pairing [IA-518](https://insta-ad.atlassian.net/browse/IA-518); Resource and Space Listing [IA-189](https://insta-ad.atlassian.net/browse/IA-189), Host type 1 resource listing [IA-190](https://insta-ad.atlassian.net/browse/IA-190), Resource Management [IA-324](https://insta-ad.atlassian.net/browse/IA-324); Host Pathway and Host Types [IA-177](https://insta-ad.atlassian.net/browse/IA-177), choose Host type [IA-178](https://insta-ad.atlassian.net/browse/IA-178), Host details [IA-182](https://insta-ad.atlassian.net/browse/IA-182), Host Onboarding and Verification [IA-449](https://insta-ad.atlassian.net/browse/IA-449), ownership details [IA-458](https://insta-ad.atlassian.net/browse/IA-458), inactive inventory [IA-478](https://insta-ad.atlassian.net/browse/IA-478) |
+| Parent wiki feature | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow) |
+| Related documentation | [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization), [Android Screen Player](https://github.com/InstaAd/Engineering-Wiki/wiki/Android-Screen-Player) |
+| Related Jira | Screen registration, groups, and pairing [IA-518](https://insta-ad.atlassian.net/browse/IA-518); Android Screen Player [IA-521](https://insta-ad.atlassian.net/browse/IA-521); Screen Slot Inventory and Host Monetization [IA-520](https://insta-ad.atlassian.net/browse/IA-520); Resource and Space Listing [IA-189](https://insta-ad.atlassian.net/browse/IA-189), Host type 1 resource listing [IA-190](https://insta-ad.atlassian.net/browse/IA-190), Resource Management [IA-324](https://insta-ad.atlassian.net/browse/IA-324); Host Pathway and Host Types [IA-177](https://insta-ad.atlassian.net/browse/IA-177), choose Host type [IA-178](https://insta-ad.atlassian.net/browse/IA-178), Host details [IA-182](https://insta-ad.atlassian.net/browse/IA-182), Host Onboarding and Verification [IA-449](https://insta-ad.atlassian.net/browse/IA-449), ownership details [IA-458](https://insta-ad.atlassian.net/browse/IA-458), inactive inventory [IA-478](https://insta-ad.atlassian.net/browse/IA-478) |
 | Application review | 2026-11-16 |
 | Status | Current application UI documented; end-to-end actions not verified |
 
 ## 1. Purpose and role mapping
 
-The application’s **My Screens** and **Register Screen** areas map to a Host managing advertising screens (Host type 1). The [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) remains authoritative for planned Host mandatory details, verification, activation, and the requirement that Host inventory remains inactive until approval.
+The application’s **My Screens** and **Register Screen** areas map to a Host managing advertising screens (Host type 1). The [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow) remains authoritative for planned Host mandatory details, verification, activation, and the requirement that Host inventory remains inactive until approval.
+
+### Host slot and booking economics
+
+Under the proposed shared [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization) model, each Host-owned screen has one 10-second no-charge Host content slot per playback loop. The Host may use it for their own content or release it to the paid booking pool. The Host receives agreed advertising booking revenue less InstaAd's agreed royalty/service charge. The exact promotion timing, loop allocation, rate, deductions and payout schedule are not verified in the current app and remain subject to product confirmation.
 
 ## 2. Access prerequisites
 
@@ -119,7 +124,7 @@ The page describes screen groups as collections for organizing screens and easie
 
 ## 7. Pairing, activation, and playback
 
-The application UI and public landing page refer to pairing and playback, including opening a player with a secure link. The pairing workflow, device activation, health monitoring, content playback, and earnings were not completed or verified during review. Keep the relevant future Host activation and inactive-inventory requirements in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow).
+The application UI and public landing page refer to pairing and playback, including opening a player with a secure link. The pairing workflow, device activation, health monitoring, content playback, and earnings were not completed or verified during review. Keep the relevant future Host activation and inactive-inventory requirements in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow).
 
 ### Device ownership and campaign access
 
@@ -137,7 +142,7 @@ For each registered screen, preserve an explicit owner, operating/maintenance re
 
 ## 9. Related documentation
 
-- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
+- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow)
 - [Sign-up and Login](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-Sign%E2%80%90up-and-Login)
 - [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media)
 - [First Organization Customer Pilot Readiness](https://github.com/InstaAd/Engineering-Wiki/wiki/First-Organization-Customer-Pilot-Readiness)

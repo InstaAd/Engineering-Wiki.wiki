@@ -3,7 +3,7 @@
 | Field | Details |
 |---|---|
 | User role | Host / rental-location provider — Host type 2 mapping |
-| Parent wiki feature | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) |
+| Parent wiki feature | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow) |
 | Related Jira | Current app's advertiser-rentable listing [IA-519](https://insta-ad.atlassian.net/browse/IA-519); existing future Host type 2 rental-space flow [IA-194](https://insta-ad.atlassian.net/browse/IA-194) under Resource and Space Listing [IA-189](https://insta-ad.atlassian.net/browse/IA-189), with payment [IA-255](https://insta-ad.atlassian.net/browse/IA-255); Host Pathway and Host Types [IA-177](https://insta-ad.atlassian.net/browse/IA-177), choose Host type [IA-178](https://insta-ad.atlassian.net/browse/IA-178), Host details [IA-182](https://insta-ad.atlassian.net/browse/IA-182), Host Onboarding and Verification [IA-449](https://insta-ad.atlassian.net/browse/IA-449), business and ownership details [IA-458](https://insta-ad.atlassian.net/browse/IA-458) |
 | Application review | 2026-11-16 |
 | Status | Current application UI documented; product/Jira alignment and end-to-end actions need confirmation |
@@ -12,7 +12,9 @@
 
 The app's **Rent Location** area lets a Host create and manage a rental-location listing described as a space advertisers can rent. This is mapped here to **Host type 2** for the current application.
 
-**Important distinction:** the existing future Host type 2 definition in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) describes providing rental space where an InstaAd resource is assembled and controlled by InstaAd. The current app's listing form describes a location for advertisers to rent. Preserve both meanings in the documentation until the product owner confirms whether the future Host type 2 definition should be broadened or whether these are separate listing concepts.
+**Important distinction:** the existing future Host type 2 definition in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow) describes providing rental space where an InstaAd resource is assembled and controlled by InstaAd. The current app's listing form describes a location for advertisers to rent. Preserve both meanings in the documentation until the product owner confirms whether the future Host type 2 definition should be broadened or whether these are separate listing concepts.
+
+For the future Host type 2 space-for-InstaAd-resource model, the proposed compensation is fixed monthly rent under the accepted agreement, paid regardless of screen booking utilization; advertising booking income for the InstaAd-owned device goes to InstaAd. This is separate from advertiser booking income on a Host-owned screen. See [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization). The current app's listing UI does not establish that either payment flow is implemented.
 
 ## 2. Access prerequisites
 
@@ -109,7 +111,7 @@ A person or business may rent a shop and operate a display screen there as part 
 - Creating a rental-location listing for advertisers maps to **Host type 2** in the current app.
 - A Host may use both pathways.
 
-A lease or rental agreement can evidence the tenant's right to use the premises, but it does not prove building ownership. Confirm whether the lease must explicitly allow advertising/location listing and whether separate landlord consent is required. This scenario and authorization distinction are also documented in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow).
+A lease or rental agreement can evidence the tenant's right to use the premises, but it does not prove building ownership. Confirm whether the lease must explicitly allow advertising/location listing and whether separate landlord consent is required. This scenario and authorization distinction are also documented in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow).
 
 ## 7. Existing Jira mapping and gaps
 
@@ -122,6 +124,6 @@ A lease or rental agreement can evidence the tenant's right to use the premises,
 
 ## 8. Related documentation
 
-- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
+- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow)
 - [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management)
 - [Sign-up and Login](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-Sign%E2%80%90up-and-Login)

@@ -77,6 +77,6 @@ The app's header reflects the active workspace. Workspace creation, changing act
 
 - [User Home Page](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-User-Home-Page)
 - [Sign-up and Login](https://github.com/InstaAd/Engineering-Wiki/wiki/Feature-%E2%80%90-Sign%E2%80%90up-and-Login)
-- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
-- [User Account Customer Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
+- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow)
+- [User Account Customer Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow)
 - [First Organization Customer Pilot Readiness](https://github.com/InstaAd/Engineering-Wiki/wiki/First-Organization-Customer-Pilot-Readiness)

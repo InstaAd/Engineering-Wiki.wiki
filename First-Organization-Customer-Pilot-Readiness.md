@@ -5,8 +5,8 @@
 | Audience | First advertiser/customer organization and InstaAd pilot team |
 | Pilot scenario | One organization account placing screens at 3–5 sites in its buildings; two devices owned by InstaAd and the remaining devices owned by independent Hosts |
 | User role | Customer / advertiser / campaign publisher |
-| Related documentation | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow), [Organizations and Workspaces](https://github.com/InstaAd/Engineering-Wiki/wiki/Organizations-and-Workspaces), [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media), [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management), [First Host Client Readiness](https://github.com/InstaAd/Engineering-Wiki/wiki/First-Host-Client-Readiness) |
-| Related Jira | Account activation [IA-4](https://insta-ad.atlassian.net/browse/IA-4); organization/team/workspace management [IA-108](https://insta-ad.atlassian.net/browse/IA-108), workspaces [IA-113](https://insta-ad.atlassian.net/browse/IA-113), organization Admin [IA-90](https://insta-ad.atlassian.net/browse/IA-90); Customer experience [IA-139](https://insta-ad.atlassian.net/browse/IA-139), Customer onboarding [IA-140](https://insta-ad.atlassian.net/browse/IA-140); campaign and media [IA-517](https://insta-ad.atlassian.net/browse/IA-517); screen management [IA-518](https://insta-ad.atlassian.net/browse/IA-518); resource discovery [IA-300](https://insta-ad.atlassian.net/browse/IA-300), booking [IA-312](https://insta-ad.atlassian.net/browse/IA-312), and payments [IA-213](https://insta-ad.atlassian.net/browse/IA-213) |
+| Related documentation | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow), [Organizations and Workspaces](https://github.com/InstaAd/Engineering-Wiki/wiki/Organizations-and-Workspaces), [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media), [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management), [First Host Client Readiness](https://github.com/InstaAd/Engineering-Wiki/wiki/First-Host-Client-Readiness), [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization) |
+| Related Jira | Account activation [IA-4](https://insta-ad.atlassian.net/browse/IA-4); organization/team/workspace management [IA-108](https://insta-ad.atlassian.net/browse/IA-108), workspaces [IA-113](https://insta-ad.atlassian.net/browse/IA-113), organization Admin [IA-90](https://insta-ad.atlassian.net/browse/IA-90); Customer experience [IA-139](https://insta-ad.atlassian.net/browse/IA-139), Customer onboarding [IA-140](https://insta-ad.atlassian.net/browse/IA-140); campaign and media [IA-517](https://insta-ad.atlassian.net/browse/IA-517); screen management [IA-518](https://insta-ad.atlassian.net/browse/IA-518); Android Screen Player [IA-521](https://insta-ad.atlassian.net/browse/IA-521); slot inventory and monetization [IA-520](https://insta-ad.atlassian.net/browse/IA-520); resource discovery [IA-300](https://insta-ad.atlassian.net/browse/IA-300), booking [IA-312](https://insta-ad.atlassian.net/browse/IA-312), and payments [IA-213](https://insta-ad.atlassian.net/browse/IA-213) |
 | Status | Pilot-specific requirements and readiness checklist; cross-owner campaign operation is not verified end to end |
 | Last updated | 2026-11-19 |
 
@@ -17,6 +17,8 @@ This guide describes what must be ready for the first organization Customer to u
 For planning only, this guide assumes one device at each site: two InstaAd-owned devices plus one to three Host-owned devices. Confirm the final site and device counts during pilot setup. The number of buildings/sites and the number of registered devices must be recorded separately in the system.
 
 This pilot is an **advertiser/customer organization** using screen inventory. The customer organization is not automatically a Host and should not be given ownership or administrative control of devices merely because they are installed in its buildings.
+
+This organization is the first Customer pilot in the staged rollout: validate the process with this Customer, expand to 10 Customers total only after success criteria are met, then continue toward the first 100 Customers with the approved Customer application-use fee waiver. The exact free-period inclusions and duration are not yet finalized; campaign bookings are not assumed to be free. Host-owner subscription pricing is deferred until first-100 cohort results are analyzed. See [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization) for the rollout gates, fee-policy questions and required data.
 
 ## 2. Separate the organization, building, device, and campaign roles
 
@@ -147,7 +149,7 @@ If any core check is incomplete, label the rollout as a limited supervised pilot
 
 ## 9. Related documentation
 
-- [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
+- [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow)
 - [Organizations and Workspaces](https://github.com/InstaAd/Engineering-Wiki/wiki/Organizations-and-Workspaces)
 - [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media)
 - [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management)

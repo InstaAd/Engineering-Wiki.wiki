@@ -4,13 +4,17 @@
 |---|---|
 | User roles | Customer / advertiser and Host / screen owner |
 | Application route | `/subscriptions` |
-| Existing wiki/Jira mapping | Subscriptions and Plans [IA-262](https://insta-ad.atlassian.net/browse/IA-262), Plans and Pricing [IA-263](https://insta-ad.atlassian.net/browse/IA-263), plan selection [IA-264](https://insta-ad.atlassian.net/browse/IA-264), subscription lifecycle [IA-275](https://insta-ad.atlassian.net/browse/IA-275), payments and billing [IA-213](https://insta-ad.atlassian.net/browse/IA-213), recurring billing/invoices [IA-292](https://insta-ad.atlassian.net/browse/IA-292), Host payouts [IA-250](https://insta-ad.atlassian.net/browse/IA-250); role context is in [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow) and [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow) |
+| Existing wiki/Jira mapping | Subscriptions and Plans [IA-262](https://insta-ad.atlassian.net/browse/IA-262), Plans and Pricing [IA-263](https://insta-ad.atlassian.net/browse/IA-263), plan selection [IA-264](https://insta-ad.atlassian.net/browse/IA-264), subscription lifecycle [IA-275](https://insta-ad.atlassian.net/browse/IA-275), payments and billing [IA-213](https://insta-ad.atlassian.net/browse/IA-213), recurring billing/invoices [IA-292](https://insta-ad.atlassian.net/browse/IA-292), Host payouts [IA-250](https://insta-ad.atlassian.net/browse/IA-250); role context is in [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow) and [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow) |
 | Application review | 2026-11-16 |
 | Status | Current application UI documented; offers and payment workflows not verified |
 
 ## 1. Purpose
 
 The Subscriptions page presents advertiser plans and screen-owner offers. The page copy describes campaign publishing plans and ways for screen owners to monetize display inventory. No plan was selected and no payment was made during review.
+
+The proposed commercial model separates Customer subscription fees from campaign booking revenue, Host type 1 screen payouts and Host type 2 fixed space rent. Its locality-based Basic example is up to 10 devices in a selected Ort, with an illustrative €60 per device/month in low-tier Kleinostheim (€600/month for 10 devices). This model and the still-open price/slot decisions are documented in [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization); it is not confirmed as the pricing currently enforced by the app.
+
+The rollout proposal waives Customer application-use/subscription fees for the first release and first-100 Customer cohort, with expansion from the first pilot to 10 Customers after successful process validation. The precise waived fees, duration, eligibility and payment treatment still require approval. This does not make campaign bookings free unless separately approved. Host-owner subscription pricing is deferred until first-100 cohort data can support a sustainable comparison against booking fees for both Hosts and InstaAd; see the cohort metrics in [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization).
 
 ## 2. Subscription selection workflow
 
@@ -43,7 +47,7 @@ flowchart TD
 +------------------------------------------------------------------+
 ```
 
-This is a schematic transcription of the displayed page. Pricing and purchase mechanics are not independently verified.
+This is a schematic transcription of the displayed page. The displayed €50/month Starter Campaign does not match the proposed €60/device/month Kleinostheim example; these are separate observed UI copy and proposed pricing, and Product must reconcile them before either is treated as authoritative. Purchase mechanics are not independently verified.
 
 ## 3. Advertiser plan shown
 
@@ -59,6 +63,8 @@ The page displayed a **Starter Campaign** plan at **€50/month**, described for
 
 These are details shown in the reviewed UI and are not independently verified commercial terms.
 
+They must not be conflated with the proposed locality-tier model in [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization), which has a different unit (device/month) and remains subject to approval.
+
 ## 4. Screen-owner offers shown
 
 The page displayed a Screen Owner Program with:
@@ -73,7 +79,8 @@ No complete pricing or enrollment workflow for these offers was verified.
 
 - Advertiser plans relate to campaign and media use in [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media).
 - Screen-owner offers relate to screen registration in [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management).
-- Host payout and tax requirements remain in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow), including the planned Host verification gate.
+- Host payout and tax requirements remain in the [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow), including the planned Host verification gate.
+- The shared proposed subscription, slot, booking-revenue and fixed-rent model is in [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization).
 
 The presence of plan cards does not establish that checkout, subscription entitlement enforcement, ad playback limits, earnings calculation, or payouts work end to end.
 
@@ -92,5 +99,5 @@ These are related existing Jira issues; their existence does not confirm that ap
 
 - [Advertiser Campaigns and Media](https://github.com/InstaAd/Engineering-Wiki/wiki/Advertiser-Campaigns-and-Media)
 - [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management)
-- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
-- [User Account Customer Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow)
+- [User Account Host Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow)
+- [User Account Customer Flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow)

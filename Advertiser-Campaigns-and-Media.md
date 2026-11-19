@@ -3,14 +3,16 @@
 | Field | Details |
 |---|---|
 | User role | Customer / advertiser / campaign publisher |
-| Parent wiki feature | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow) |
+| Parent wiki feature | [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow) |
 | Related Jira | Advertiser campaigns and media library [IA-517](https://insta-ad.atlassian.net/browse/IA-517), under Customer Experience [IA-139](https://insta-ad.atlassian.net/browse/IA-139); Customer Pathway and Onboarding [IA-140](https://insta-ad.atlassian.net/browse/IA-140), story [IA-141](https://insta-ad.atlassian.net/browse/IA-141), customer-fields task [IA-149](https://insta-ad.atlassian.net/browse/IA-149) |
 | Application review | 2026-11-16 |
 | Status | Current application UI documented; end-to-end actions not verified |
 
 ## 1. Purpose
 
-The Customer is the advertiser and campaign publisher. The application exposes campaign discovery and creation, media upload, and an advertisement library. This page documents the observed application UI as a current-state reference. Future Customer booking, payment, moderation, analytics, and publishing requirements in the [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow) remain in scope and are not replaced by this snapshot.
+The Customer is the advertiser and campaign publisher. The application exposes campaign discovery and creation, media upload, and an advertisement library. This page documents the observed application UI as a current-state reference. Future Customer booking, payment, moderation, analytics, and publishing requirements in the [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow) remain in scope and are not replaced by this snapshot.
+
+The proposed subscription, geography and business-category targeting model (including examples such as all Kleinostheim, bakeries in Aschaffenburg, or shoe shops and gyms across Bavaria/Germany) is documented separately in [Resource Management and Monetization](https://github.com/InstaAd/Engineering-Wiki/wiki/Resource-Management-and-Monetization). The live discovery UI and campaign flow have not been verified to support all of those targeting combinations.
 
 ## 2. Access prerequisites
 
@@ -143,7 +145,7 @@ This is a schematic transcription of visible controls, not a pixel-accurate scre
 
 ## 7. Related future requirements
 
-The [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Customer-Flow) continues to define the planned Customer journey, including resource browsing, booking, payment, customer-specific fields, and open product questions. Public-site claims such as live analytics, reach reporting, and QR publishing were not confirmed in the signed-in workflows during this review.
+The [Customer flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Customer-Flow) continues to define the planned Customer journey, including resource browsing, booking, payment, customer-specific fields, and open product questions. Public-site claims such as live analytics, reach reporting, and QR publishing were not confirmed in the signed-in workflows during this review.
 
 ## 8. Existing Jira mapping and gaps
 

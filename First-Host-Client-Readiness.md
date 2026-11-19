@@ -4,7 +4,7 @@
 |---|---|
 | Audience | First external Host client and the InstaAd team preparing their account |
 | User journeys | Host type 1: screen owner; current app Host type 2: advertiser-rentable location provider |
-| Related product documentation | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow), [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management), [Host Rental Location Listings](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Rental-Location-Listings), [Account Settings](https://github.com/InstaAd/Engineering-Wiki/wiki/Account-Settings), [Billing and Subscriptions](https://github.com/InstaAd/Engineering-Wiki/wiki/Billing-and-Subscriptions) |
+| Related product documentation | [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow), [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management), [Host Rental Location Listings](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Rental-Location-Listings), [Account Settings](https://github.com/InstaAd/Engineering-Wiki/wiki/Account-Settings), [Billing and Subscriptions](https://github.com/InstaAd/Engineering-Wiki/wiki/Billing-and-Subscriptions) |
 | Related Jira | Account activation [IA-4](https://insta-ad.atlassian.net/browse/IA-4); Host onboarding and verification [IA-449](https://insta-ad.atlassian.net/browse/IA-449); Host activation checklist [IA-450](https://insta-ad.atlassian.net/browse/IA-450); Host review [IA-470](https://insta-ad.atlassian.net/browse/IA-470); keep inventory inactive until Host activation [IA-478](https://insta-ad.atlassian.net/browse/IA-478); screen management [IA-518](https://insta-ad.atlassian.net/browse/IA-518); current app rental-location listing [IA-519](https://insta-ad.atlassian.net/browse/IA-519) |
 | Status | Pilot readiness checklist; completion and end-to-end operation have not been independently verified |
 | Last updated | 2026-11-19 |
@@ -23,7 +23,7 @@ The existing Host flow remains the source of planned mandatory Host details, ver
 | Client offers a shop, building, or other location for advertisers to rent | Rent Location / Create Listing | Host type 2 in the current app | The current form offers a location to advertisers. Its meaning is not yet confirmed to match the future Host type 2 requirement below. |
 | Client wants to list both a screen and a location | Both application paths, if enabled for the account | Host type 1 and current-app Host type 2 | Verify and collect evidence for each asset/right separately. |
 
-**Product decision required:** the existing future Host type 2 requirement describes a space where an InstaAd-controlled resource is assembled. The current app's Rent Location workflow describes a location advertisers can rent. Do not treat these as the same offer or promise a specific commercial arrangement until the product owner confirms the pilot model. See [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow).
+**Product decision required:** the existing future Host type 2 requirement describes a space where an InstaAd-controlled resource is assembled. The current app's Rent Location workflow describes a location advertisers can rent. Do not treat these as the same offer or promise a specific commercial arrangement until the product owner confirms the pilot model. See [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow).
 
 ## 3. Client journey and hand-offs
 
@@ -127,7 +127,7 @@ If a core row is not verified, classify the client as a **supervised pilot** or 
 
 ## 9. Related documentation
 
-- [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/Sign-up-and-Login-Host-Flow)
+- [Host flow](https://github.com/InstaAd/Engineering-Wiki/wiki/User-Account-Host-Flow)
 - [Host Screen Management](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Screen-Management)
 - [Host Rental Location Listings](https://github.com/InstaAd/Engineering-Wiki/wiki/Host-Rental-Location-Listings)
 - [Billing and Subscriptions](https://github.com/InstaAd/Engineering-Wiki/wiki/Billing-and-Subscriptions)
